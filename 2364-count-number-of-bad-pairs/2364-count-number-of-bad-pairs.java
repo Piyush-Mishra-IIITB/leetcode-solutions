@@ -1,21 +1,22 @@
 class Solution {
     public long countBadPairs(int[] arr) {
-        HashMap<Long,Long>hm=new HashMap<>();
-        long count=0;
-        for(int i=0;i<arr.length;i++){
-             long find=arr[i]-i;
-             if(hm.containsKey(find)){
-                 count=count+i-hm.get(find);
-             }else{
-                count+=i;
-             }
-
-             if(hm.containsKey(find)){
-                hm.put(find,hm.get(find)+1);
-             }else{
-                hm.put(find,1l);
-             }
+        
+        HashMap<Integer,Integer>hm=new HashMap<>();
+        long op=0;
+        for(int i=arr.length-1;i>=0;i--){
+            int val=arr[i]-i;
+            int hona=arr.length-i-1;
+                op+=hona;
+            if(hm.containsKey(val)){
+                int kitniBekar=hm.get(val);
+                op-=kitniBekar; 
+            }
+            if(hm.containsKey(val)){
+                hm.put(val,hm.get(val)+1);
+            }else{
+                hm.put(val,1);
+            }
         }
-        return count;
+        return op;
     }
 }
