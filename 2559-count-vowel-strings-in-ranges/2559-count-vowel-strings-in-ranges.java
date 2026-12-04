@@ -1,47 +1,43 @@
 class Solution {
     public int[] vowelStrings(String[] words, int[][] queries) {
-        int sum[]=new int[words.length];
-         if(helper(words[0])){
-            sum[0]=1;
-         }else{
-            sum[0]=0;
-         }
-        for(int i=1;i<words.length;i++){
-            if(helper(words[i])){
-                sum[i]=1+sum[i-1];
+        int arr[]=new int[words.length];
+        for(int i=0;i<words.length;i++){
+            String curr=words[i];
+            if(helper(curr)){
+                arr[i]=1;
             }else{
-                sum[i]=sum[i-1];
+                arr[i]=0;
             }
         }
-        for(int i=0;i<sum.length;i++){
-            System.out.println(sum[i]);
+        int sum[]=new int[arr.length];
+        sum[0]=arr[0];
+        for(int i=1;i<arr.length;i++){
+            sum[i]=arr[i]+sum[i-1];
         }
-       int ans[]=new int[queries.length];
-       int p=0;
-         for(int i=0;i<queries.length;i++){
+        int op[]=new int[queries.length];
+        for(int i=0;i<queries.length;i++){
             int a[]=queries[i];
             int u=a[0];
             int v=a[1];
-            int op=sum[v];
-            if(u>0){
-               op-=sum[u-1];
-            }
-            ans[p]=op;
-            p++;
-         }
-        return ans;
+            if(u==0){
+                op[i]=sum[v];
+            }else{
+                op[i]=sum[v]-sum[u-1];
+            }   
+        }
+        return op;
     }
-    public boolean helper(String s){
-        char first=s.charAt(0);
-        char last=s.charAt(s.length()-1);
-        boolean flag1=false;
-        boolean flag2=false;
-        if(first=='a' || first=='e' || first=='i' || first=='o' ||first=='u' ){
-           flag1=true;
+    public boolean helper(String curr){
+        char a=curr.charAt(0);
+        char b=curr.charAt(curr.length()-1);
+        boolean first=false;
+        boolean second=false;
+        if(a=='a' || a=='e'|| a=='i' || a=='o' || a=='u'){
+              first=true;
         }
-        if(last=='a' || last=='e' || last=='i' || last=='o' ||last=='u' ){
-           flag2=true;
+        if(b=='a' || b=='e'|| b=='i' || b=='o' || b=='u'){
+              second=true;
         }
-        return flag1 && flag2;
+        return first && second;
     }
 }
