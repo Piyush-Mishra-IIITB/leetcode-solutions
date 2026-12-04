@@ -1,31 +1,25 @@
 class Solution {
     public long minimumRemoval(int[] arr) {
-
         Arrays.sort(arr);
 
-        List<Long> ll = new ArrayList<>();
+        int n = arr.length;
+        long total = 0;
 
-        ll.add((long) arr[0]);
-
-        for (int i = 1; i < arr.length; i++) {
-            ll.add(ll.get(ll.size() - 1) + (long) arr[i]);
+        for (int x : arr) {
+            total += x;
         }
 
-        long op = Long.MAX_VALUE;
+        long prefix = 0;
+        long ans = Long.MAX_VALUE;
 
-        for (int i = 0; i < ll.size(); i++) {
+        for (int i = 0; i < n; i++) {
+            long cost = prefix + total - prefix
+                      - (long) arr[i] * (n - i);
 
-            long toMake0 = (i == 0) ? 0 : ll.get(i - 1);
-
-            long toEqual = ll.get(ll.size() - 1) - toMake0;
-
-            long finals = (long) arr[i] * (ll.size() - i);
-
-            long val = toEqual - finals;
-
-            op = Math.min(op, toMake0 + val);
+            ans = Math.min(ans, cost);
+            prefix += arr[i];
         }
 
-        return op;
+        return ans;
     }
 }
