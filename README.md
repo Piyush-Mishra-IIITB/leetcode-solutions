@@ -444,6 +444,7 @@
 | [3499-maximize-active-section-with-trade-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3499-maximize-active-section-with-trade-i) |
 | [3517-smallest-palindromic-rearrangement-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3517-smallest-palindromic-rearrangement-i) |
 | [3838-weighted-word-mapping](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3838-weighted-word-mapping) |
+| [3884-first-matching-character-from-both-ends](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3884-first-matching-character-from-both-ends) |
 ## Hash Function
 |  |
 | ------- |
@@ -1469,6 +1470,7 @@
 | [2570-merge-two-2d-arrays-by-summing-values](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2570-merge-two-2d-arrays-by-summing-values) |
 | [2824-count-pairs-whose-sum-is-less-than-target](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2824-count-pairs-whose-sum-is-less-than-target) |
 | [2825-make-string-a-subsequence-using-cyclic-increments](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2825-make-string-a-subsequence-using-cyclic-increments) |
+| [3884-first-matching-character-from-both-ends](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3884-first-matching-character-from-both-ends) |
 | [4001-aggregate-two-time-series](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/4001-aggregate-two-time-series) |
 ## Monotonic Stack
 |  |
