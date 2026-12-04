@@ -1,18 +1,30 @@
 class Solution {
-    public boolean checkSubarraySum(int[] nums, int k) {
-        HashMap<Integer,Integer>hm=new HashMap<>();
-        hm.put(0,-1);
+    public boolean checkSubarraySum(int[] arr, int k) {
+        HashMap<Integer,List<Integer>>hm=new HashMap<>();
+        List<Integer>l=new ArrayList<>();
+        l.add(-1);
+        hm.put(0,l);
         int sum=0;
-        int ans=0;
-        for(int i=0;i<nums.length;i++){
-            sum+=nums[i];
-            if(hm.containsKey(sum%k)){
-                if(i-hm.get(sum%k)>=2){
-                   return true;
+        for(int i=0;i<arr.length;i++){
+            int curr=arr[i];
+            sum+=curr;
+            int rem=sum%k;
+            if(hm.containsKey(rem)){
+                List<Integer>ll=hm.get(rem);
+                if(ll.size()>1){
+                    return true;
+                }else{
+                    int val=ll.get(0);
+                    if(Math.abs(val-i)>1){
+                        return true;
+                    }
                 }
-            }
-            else{
-                hm.put(sum%k,i);
+                ll.add(i);
+                hm.put(rem,ll);
+            }else{
+                List<Integer>ll=new ArrayList<>();
+                ll.add(i);
+                hm.put(rem,ll);
             }
         }
         return false;
