@@ -1,39 +1,29 @@
 class Solution {
-    public int[] maxSlidingWindow(int[] arr, int k) {
-    int start=0;
-    int end=k-1;
-    TreeMap<Integer,Integer>hm=new TreeMap<>();
-    for(int i=0;i<k;i++){
-        if(hm.containsKey(arr[i])){
-            hm.put(arr[i],hm.get(arr[i])+1);
-        }else{
-            hm.put(arr[i],1);
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        TreeMap<Integer, Integer> map = new TreeMap<>();
+        int n = nums.length;
+        int ans[] = new int[n - k + 1];
+
+        for (int i = 0; i < k; i++) {
+            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
         }
+
+        ans[0] = map.lastKey();
+
+        for (int i = k; i < n; i++) {
+            int remove = nums[i - k];
+
+            map.put(remove, map.get(remove) - 1);
+
+            if (map.get(remove) == 0) {
+                map.remove(remove);
+            }
+
+            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
+
+            ans[i - k + 1] = map.lastKey();
+        }
+
+        return ans;
     }
-    List<Integer>ll=new ArrayList<>();
-    ll.add(hm.lastKey());
-    while(end<arr.length){
-        int left=hm.get(arr[start]);
-        hm.remove(arr[start]);
-        if(left>1){
-            hm.put(arr[start],left-1);
-        }
-        start++;
-        end++;
-        if(end==arr.length){
-            break;
-        }
-        if(hm.containsKey(arr[end])){
-            hm.put(arr[end],hm.get(arr[end])+1);
-        }else{
-            hm.put(arr[end],1);
-        }
-        ll.add(hm.lastKey());
-    }
-    int op[]=new int[ll.size()];
-    for(int i=0;i<ll.size();i++){
-        op[i]=ll.get(i);
-    }
-    return op;
-}
 }
