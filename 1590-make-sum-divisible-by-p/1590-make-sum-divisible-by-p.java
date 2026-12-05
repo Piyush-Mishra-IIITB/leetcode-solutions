@@ -1,37 +1,34 @@
+
 class Solution {
-    public int minSubarray(int[] nums, int p) {
+    public int minSubarray(int[] arr, int p) {
+        long sum = 0;
 
-        HashMap<Integer,Integer> hm = new HashMap<>();
-
-        long total = 0;
-        for(int x : nums)
-            total += x;
-
-        int target = (int)(total % p);
-
-        if(target == 0)
-            return 0;
-
-        hm.put(0,-1);
-
-        long prefix = 0;
-        int ans = nums.length;
-
-        for(int i = 0; i < nums.length; i++) {
-
-            prefix += nums[i];
-
-            int rem = (int)(prefix % p);
-
-            int find = (rem - target + p) % p;
-
-            if(hm.containsKey(find)) {
-                ans = Math.min(ans, i - hm.get(find));
-            }
-
-            hm.put(rem, i);
+        for (int x : arr) {
+            sum += x;
         }
 
-        return ans == nums.length ? -1 : ans;
+        int find = (int)(sum % p);
+        if (find == 0) return 0;
+
+        HashMap<Integer, Integer> hm = new HashMap<>();
+        hm.put(0, -1);
+
+        long currSum = 0;
+        int op = arr.length;
+
+        for (int i = 0; i < arr.length; i++) {
+            currSum += arr[i];
+
+            int fn = (int)(currSum % p);
+            int tof = (fn - find + p) % p;
+
+            if (hm.containsKey(tof)) {
+                op = Math.min(op, i - hm.get(tof));
+            }
+
+            hm.put(fn, i);
+        }
+
+        return op == arr.length ? -1 : op;
     }
 }
