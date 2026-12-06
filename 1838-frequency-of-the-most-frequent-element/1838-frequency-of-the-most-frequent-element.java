@@ -1,69 +1,36 @@
 class Solution {
-
     public int maxFrequency(int[] arr, int k) {
-
         Arrays.sort(arr);
 
         int n = arr.length;
+        long prefix[] = new long[n];
 
-        // Step 1: Build prefix sum
-        long[] prefix = new long[n + 1];
+        prefix[0] = arr[0];
 
-        for (int i = 0; i < n; i++) {
-            prefix[i + 1] = prefix[i] + arr[i];
+        for (int i = 1; i < n; i++) {
+            prefix[i] = prefix[i - 1] + arr[i];
         }
 
-        // Step 2: Binary search on answer
-        int low = 1;
-        int high = n;
+        int start = 0;
         int ans = 1;
 
-        while (low <= high) {
+        for (int i = 0; i < n; i++) {
 
-            int mid = low + (high - low) / 2;
+            int length = i - start + 1;
+            long sum = prefix[i] - (start > 0 ? prefix[start - 1] : 0);
 
-            if (canMake(mid, arr, prefix, k)) {
+            long cost = (long) arr[i] * length - sum;
 
-                // mid frequency is possible
-                ans = mid;
-
-                // Try for a bigger frequency
-                low = mid + 1;
-
-            } else {
-
-                // mid frequency is not possible
-                high = mid - 1;
+            while (cost > k) {
+                start++;
+                length = i - start + 1;
+                sum = prefix[i] - (start > 0 ? prefix[start - 1] : 0);
+                cost = (long) arr[i] * length - sum;
             }
+
+            ans = Math.max(ans, length);
         }
 
         return ans;
-    }
-
-
-    private boolean canMake(
-        int len,
-        int[] arr,
-        long[] prefix,
-        int k
-    ) {
-
-        // Check every window of size len
-        for (int right = len - 1; right < arr.length; right++) {
-
-            int left = right - len + 1;
-
-            // O(1) window sum using prefix sum
-            long sum = prefix[right + 1] - prefix[left];
-
-            // Operations needed
-            long cost = (long) arr[right] * len - sum;
-
-            if (cost <= k) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }
