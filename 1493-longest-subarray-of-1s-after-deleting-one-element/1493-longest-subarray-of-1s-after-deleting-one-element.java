@@ -1,16 +1,16 @@
 class Solution {
     public int longestSubarray(int[] arr) {
-        int low=0;
-        int sum=0;
-        int ans=0;
-        for(int high=0;high<arr.length;high++){
-              sum+=arr[high];
-              while(high-low>sum){
-                sum-=arr[low];
-                low++;
-              }
-           ans=Math.max(ans,high-low);
+        int arrr[]=new int[2];
+        int start=0;
+        int op=0;
+        for(int i=0;i<arr.length;i++){
+            arrr[arr[i]]++;
+            while(arrr[0]>1){
+                arrr[arr[start]]--;
+                start++;
+            }
+            op=Math.max(op,i-start+1);
         }
-        return ans;
+        return op-1;
     }
 }
