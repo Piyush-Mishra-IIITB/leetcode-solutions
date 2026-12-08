@@ -1,36 +1,43 @@
 class Solution {
     public int[] searchRange(int[] arr, int target) {
-        int first=-1;
-        int last=-1;
-        int start=0;
+        int st=0;
+        if(arr.length == 0){
+           return new int[]{-1, -1};
+        }
         int end=arr.length-1;
-        while(start<=end){
-            int mid=start+(end-start)/2;
+        int op[]=new int[2];
+        op[0]=-1;
+        op[1]=-1;
+        int ends=-1;
+        int sts=-1;
+        while(st<=end){
+            int mid=st+(end-st)/2;
             if(arr[mid]==target){
-                first=mid;
+                st=mid+1;
+                ends=mid;
+            }else if(arr[mid]>target){
+                end=mid-1;
+            }
+            else {
+                st=mid+1;
+            }
+        }
+        st=0;
+        end=arr.length-1;
+        while(st<=end){
+            int mid=st+(end-st)/2;
+            if(arr[mid]==target){
+                sts=mid;
                 end=mid-1;
             }else if(arr[mid]>target){
                 end=mid-1;
-            }else{
-                start=mid+1;
+            }
+            else{
+                st=mid+1;
             }
         }
-        int start2=0;
-        int end2=arr.length-1;
-        while(start2<=end2){
-            int mid=start2+(end2-start2)/2;
-            if(arr[mid]==target){
-                last=mid;
-                start2=mid+1;
-            }else if(arr[mid]>target){
-                end2=mid-1;
-            }else{
-                start2=mid+1;
-            }
-        }
-        int ans[]=new int[2];
-        ans[0]=first;
-        ans[1]=last;
-        return ans;
-    }  
+        op[0]=sts;
+        op[1]=ends;
+        return op;
+    }
 }
