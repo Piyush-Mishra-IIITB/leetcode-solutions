@@ -1,67 +1,48 @@
 class BrowserHistory {
     public class Node{
-        String s;
+        String curr;
         Node prev;
         Node next;
-        public Node(String s){
-            this.s=s;
+        public Node(String curr){
+            this.curr=curr;
+            this.prev=null;
+            this.next=null;
         }
     }
-    Node head;
-    Node tail;
-    HashMap<Integer,Node>hm;
-    int currPointer=1;
-    int current;
+    Node mov;
     public BrowserHistory(String homepage) {
-        current=1;
-        hm=new HashMap<>();
-        head=new Node("");
-        tail=new Node("");
-        
-        Node newNode=new Node(homepage);
-        head.next=newNode;
-        newNode.prev=head;
-        newNode.next=tail;
-        tail.prev=newNode;
-        hm.put(currPointer,newNode);
+       Node head=new Node(homepage);
+       mov=head;
     }
     
     public void visit(String url) {
-        Node newNode=new Node(url);
-        Node last=hm.get(currPointer);
-        List<Integer> remove = new ArrayList<>();
-
-       for(Integer key : hm.keySet()){
-         if(key > currPointer){
-           remove.add(key);
-            }
-        }
-        for(Integer key : remove){
-            hm.remove(key);
-        }
-        last.next=newNode;
-        newNode.prev=last;
-        newNode.next=tail;
-        tail.prev=newNode;
-        currPointer++;
-        hm.put(currPointer,newNode);
-        current=currPointer;
+        Node n=new Node(url);
+        mov.next=null;
+        mov.next=n;
+        n.prev=mov;
+        mov=mov.next;
     }
     
     public String back(int steps) {
-        currPointer-=steps;
-        if(currPointer<1){
-            currPointer=1;
+        while(mov.prev!=null && steps>0){
+            mov=mov.prev;
+            steps--;
         }
-        return hm.get(currPointer).s;
+        if(steps>0 && mov.prev==null){
+            return mov.curr;
+        }
+        return mov.curr;
     }
     
     public String forward(int steps) {
-        currPointer+=steps;
-        if(currPointer>current){
-            currPointer=current;
+          while(mov.next!=null && steps>0){
+            mov=mov.next;
+            steps--;
         }
-        return hm.get(currPointer).s;
+        if(steps>0 && mov.next==null){
+            return mov.curr;
+        }
+        return mov.curr;
     }
 }
 
