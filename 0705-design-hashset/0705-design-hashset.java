@@ -1,31 +1,20 @@
 class MyHashSet {
-    List<Integer> ll;
+    int arr[];
     public MyHashSet() {
-        ll=new ArrayList<>();
+       arr=new int[1000001];
     }
     
     public void add(int key) {
-        for(int i=0;i<ll.size();i++){
-            if(ll.get(i)==key){
-                return ;
-            }
-        }
-        ll.add(key);
+        arr[key]=1;
     }
     
     public void remove(int key) {
-        for(int i=0;i<ll.size();i++){
-            if(ll.get(i)==key){
-                ll.remove(i);
-            }
-        }
+        arr[key]=0;
     }
     
     public boolean contains(int key) {
-        for(int i=0;i<ll.size();i++){
-            if(ll.get(i)==key){
-                return true;
-            }
+        if(arr[key]==1){
+            return true;
         }
         return false;
     }
