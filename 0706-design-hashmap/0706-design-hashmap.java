@@ -1,41 +1,19 @@
 class MyHashMap {
-
-    List<int[]> ll;
-
+    Integer arr[];
     public MyHashMap() {
-        ll = new ArrayList<>();
+        arr=new Integer[1000001];
     }
-
+    
     public void put(int key, int value) {
-        for (int i = 0; i < ll.size(); i++) {
-            int[] a = ll.get(i);
-            if (a[0] == key) {
-                a[1] = value;
-                return;
-            }
-        }
-
-        ll.add(new int[]{key, value});
+        arr[key]=value;
     }
-
+    
     public int get(int key) {
-        for (int i = 0; i < ll.size(); i++) {
-            int[] a = ll.get(i);
-            if (a[0] == key) {
-                return a[1];
-            }
-        }
-        return -1;
+        return arr[key]==null ? -1: arr[key];
     }
-
+    
     public void remove(int key) {
-        for (int i = 0; i < ll.size(); i++) {
-            int[] a = ll.get(i);
-            if (a[0] == key) {
-                ll.remove(i);
-                return;
-            }
-        }
+        arr[key]=null;
     }
 }
 
