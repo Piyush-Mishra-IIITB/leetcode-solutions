@@ -1,34 +1,64 @@
 class Solution {
     public long countFairPairs(int[] nums, int lower, int upper) {
-        Arrays.sort(nums);
-       int n=nums.length;
-       long count=0;
-       for(int i=0;i<nums.length;i++){
-        int lowe=helper(i+1,n-1,nums,lower-nums[i]);
-        int higher=helper2(i+1,n-1,nums,upper-nums[i]);
-        count+=higher-lowe;
-       }
-       return count;}
-       public int helper(int start,int end,int arr[],int target){
-        while(start<=end){
-            int mid=start+(end-start)/2;
-            if(arr[mid]>=target){
-                end=mid-1;
-            }else{
-                start=mid+1;
+        int arr[] = nums.clone();
+        Arrays.sort(arr);
+
+        long op = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            int curr = arr[i];
+
+            long first = (long) lower - curr;
+            long sec = (long) upper - curr;
+
+            int f = helper(arr, first);
+            int s = helper2(arr, sec);
+
+            int start = Math.max(f, i + 1);
+
+            if (start <= s) {
+                op += s - start + 1;
             }
         }
-        return start;
-       }
-       public int helper2(int start,int end,int arr[],int target){
-        while(start<=end){
-            int mid=start+(end-start)/2;
-            if(arr[mid]<=target){
-                start=mid+1;
-            }else{
-                end=mid-1;
+
+        return op;
+    }
+
+    public int helper(int arr[], long targ) {
+        int st = 0;
+        int end = arr.length - 1;
+
+        while (st <= end) {
+            int mid = st + (end - st) / 2;
+
+            if (arr[mid] == targ) {
+                end = mid - 1;
+            } else if (arr[mid] > targ) {
+                end = mid - 1;
+            } else if (arr[mid] < targ) {
+                st = mid + 1;
             }
         }
-        return start;
-       }
+
+        return st;
+    }
+
+    public int helper2(int arr[], long targ) {
+        int st = 0;
+        int end = arr.length - 1;
+
+        while (st <= end) {
+            int mid = st + (end - st) / 2;
+
+            if (arr[mid] == targ) {
+                st = mid + 1;
+            } else if (arr[mid] > targ) {
+                end = mid - 1;
+            } else if (arr[mid] < targ) {
+                st = mid + 1;
+            }
+        }
+
+        return end;
+    }
 }
