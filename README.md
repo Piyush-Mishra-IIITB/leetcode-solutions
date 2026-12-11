@@ -2500,4 +2500,8 @@
 |  |
 | ------- |
 | [0374-guess-number-higher-or-lower](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0374-guess-number-higher-or-lower) |
+## Ternary Search
+|  |
+| ------- |
+| [0852-peak-index-in-a-mountain-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0852-peak-index-in-a-mountain-array) |
 <!---LeetCode Topics End-->
