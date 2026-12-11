@@ -1,26 +1,23 @@
 class Solution {
-    public int search(int[] arr, int target) {
-        int start=0;
+    public int search(int[] arr, int targ) {
+        int st=0;
         int end=arr.length-1;
-        
-        while(start<=end){
-            int mid=start+(end-start)/2;
-            
-            if(arr[mid]==target){
-                
+        while(st<=end){
+            int mid=st+(end-st)/2;
+            if(arr[mid]==targ){
                 return mid;
             }
-            if(arr[start]<=arr[mid]){
-                if(arr[start]<=target && arr[mid]>target){
+            if(arr[mid]<arr[end]){
+                 if(targ>arr[mid] && targ<=arr[end]){
+                    st=mid+1;
+                 }else{
                     end=mid-1;
-                }else{
-                    start=mid+1;
-                }
+                 }
             }else{
-                if(arr[mid]<target && arr[end]>=target){
-                    start=mid+1;
+                if(targ>=arr[st] && targ<arr[mid]){
+                  end=mid-1;
                 }else{
-                    end=mid-1;
+                    st=mid+1;
                 }
             }
         }
