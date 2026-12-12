@@ -1,44 +1,28 @@
-import java.util.*;
-
 class Solution {
-    public int[] asteroidCollision(int[] asteroids) {
-
-        Stack<Integer> st = new Stack<>();
-
-        for (int asteroid : asteroids) {
-
-            boolean destroyed = false;
-
-            while (!st.isEmpty() && st.peek() > 0 && asteroid < 0) {
-
-                if (st.peek() < -asteroid) {
-                    // Stack asteroid explodes
-                    st.pop();
+    public int[] asteroidCollision(int[] arr) {
+        Stack<Integer>ss=new Stack<>();
+        for(int i=0;i<arr.length;i++){
+            int curr=arr[i];
+            if(curr>0){
+                ss.push(curr);
+            }else{
+                while(!ss.isEmpty()&& ss.peek()>0 && ss.peek()<Math.abs(curr)){
+                      ss.pop();
                 }
-                else if (st.peek() == -asteroid) {
-                    // Both explode
-                    st.pop();
-                    destroyed = true;
-                    break;
+                if(!ss.isEmpty()&& ss.peek()==Math.abs(curr)){
+                    ss.pop();
+                }else if(ss.isEmpty()|| ss.peek()<0){
+                    ss.push(curr);
                 }
-                else {
-                    // Current asteroid explodes
-                    destroyed = true;
-                    break;
-                }
-            }
-
-            if (!destroyed) {
-                st.push(asteroid);
+                
             }
         }
-
-        int[] ans = new int[st.size()];
-
-        for (int i = 0; i < ans.length; i++) {
-            ans[i] = st.get(i);
+        int op[]=new int[ss.size()];
+        int length=ss.size()-1;
+        while(!ss.isEmpty()){
+            op[length]=ss.pop();
+            length--;
         }
-
-        return ans;
+        return op;
     }
 }
