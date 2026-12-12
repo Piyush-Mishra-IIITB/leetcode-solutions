@@ -7,43 +7,47 @@ class Solution {
             this.b=b;
         }
     }
-    public int[][] insert(int[][] intervals, int[] newInterval) {
-        List<pair>ll=new ArrayList<>();
-        int newInterVals[][]=new int[intervals.length+1][2];
-        for(int i=0;i<intervals.length;i++){
-            newInterVals[i][0]=intervals[i][0];
-            newInterVals[i][1]=intervals[i][1];
+    public int[][] insert(int[][] interval, int[] newInterval) {
+        int arr[][]=new int[interval.length+1][2];
+        for(int i=0;i<interval.length;i++){
+            int curr[]=interval[i];
+            int a=curr[0];
+            int b=curr[1];
+            arr[i][0]=a;
+            arr[i][1]=b;
         }
-        newInterVals[newInterVals.length-1][0]=newInterval[0];
-        newInterVals[newInterVals.length-1][1]=newInterval[1];
-        Arrays.sort(newInterVals,(a,b)->a[0]-b[0]);
-        Stack<pair>ss=new Stack<>();
-        ss.push(new pair(newInterVals[0][0],newInterVals[0][1]));
-        for(int i=1;i<newInterVals.length;i++){
-               int fir=newInterVals[i][0];
-               int sec=newInterVals[i][1];
-               if(ss.peek().b>=fir){
-                     pair curr=ss.pop();
-                     int f=curr.a;
-                     int s=curr.b>sec?curr.b :sec;
-                     ss.push(new pair(f,s));
-               }else{
-                   if(!ss.isEmpty()){
-                    ll.add(ss.pop());
-                   }
-                   ss.push(new pair(fir,sec));
-               }
-               }
         
-        if(!ss.isEmpty()){
-            ll.add(ss.pop());
+        arr[interval.length][0]=newInterval[0];
+        arr[interval.length][1]=newInterval[1];
+        Arrays.sort(arr,(a,b)->a[0]-b[0]);
+        Stack<pair>ss=new Stack<>();
+        for(int i=0;i<arr.length;i++){
+            int curr[]=arr[i];
+            int a=curr[0];
+            int b=curr[1];
+            if(!ss.isEmpty()){
+                pair p=ss.peek();
+                int a1=p.a;
+                int a2=p.b;
+                if(a2>=a){
+                    int end=Math.max(b,a2);
+                    ss.pop();
+                    ss.push(new pair(a1,end));
+                }else{
+                    ss.push(new pair(a,b));
+                }
+            }else{
+                ss.push(new pair(a,b));
+            }
         }
-        int ans[][]=new int[ll.size()][2];
-      for(int i=0;i<ll.size();i++){
-        pair curr=ll.get(i);
-        ans[i][0]=ll.get(i).a;
-        ans[i][1]=ll.get(i).b;
-      }
-      return ans;
+        int op[][]=new int[ss.size()][2];
+        int length=ss.size()-1;
+        while(!ss.isEmpty()){
+            pair p=ss.pop();
+            op[length][0]=p.a;
+            op[length][1]=p.b;
+            length--;
+        }
+        return op;
     }
 }
