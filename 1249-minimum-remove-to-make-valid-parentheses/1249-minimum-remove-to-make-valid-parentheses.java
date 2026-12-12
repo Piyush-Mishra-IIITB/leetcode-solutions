@@ -1,31 +1,37 @@
 class Solution {
     public String minRemoveToMakeValid(String s) {
-        Stack<Integer>ss=new Stack<>();
-        HashSet<Integer>hs=new HashSet<>();
-        StringBuilder sb=new StringBuilder();
+        Stack<Character>ss=new Stack<>();
+        int open=0;
         for(int i=0;i<s.length();i++){
-            char c=s.charAt(i);
-            if(c=='('){
-                ss.push(i);
-            }
-            else if(c==')'){
-                if(!ss.isEmpty()){
-                    ss.pop();  
-                }else{
-                    hs.add(i);
+            char curr=s.charAt(i);
+            if(curr=='('){
+                open++;
+                ss.push(curr);
+            }else if(curr==')'){
+                if(open>0){
+                    ss.push(curr);
                 }
-            }
-        }
-        while(!ss.isEmpty()){
-            int a=ss.pop();
-            hs.add(a);
-        }
-        for(int i=0;i<s.length();i++){
-            if(hs.contains(i)){
-                continue;
+                open--;
+                if(open<0){
+                    open=0;
+                }
             }else{
-               sb.append(s.charAt(i));
+                ss.push(curr);
             }
         }
-        return sb.toString();
-    }}
+        StringBuilder sb=new StringBuilder();
+        while(!ss.isEmpty()){
+            char curr=ss.pop();
+            if(open>0){
+                if(curr=='('){
+                    open--;
+                }else{
+                    sb.append(curr);
+                }
+            }else{
+                sb.append(curr);
+            }
+        }
+        return sb.reverse().toString();
+    }
+}
