@@ -1,43 +1,30 @@
-import java.util.*;
-
 class Solution {
-
-    public int carFleet(int target, int[] position, int[] speed) {
-
-        int[][] arr = new int[position.length][2];
-
-        // Store position and speed together
-        for (int i = 0; i < position.length; i++) {
-            arr[i][0] = position[i];
-            arr[i][1] = speed[i];
+    public int carFleet(int target, int[] arr, int[] speed) {
+        HashMap<Integer,Integer>hm=new HashMap<>();
+        for(int i=0;i<arr.length;i++){
+            hm.put(arr[i],speed[i]);
         }
-
-        // Sort by position
-        Arrays.sort(arr, (a, b) -> a[0] - b[0]);
-
-        // Calculate time needed by every car
-        double[] time = new double[position.length];
-
-        for (int i = 0; i < position.length; i++) {
-            int dist = target - arr[i][0];
-            int sp = arr[i][1];
-
-            time[i] = (double) dist / sp;
+        Arrays.sort(arr);
+        int dist[]=new int[arr.length];
+        for(int i=0;i<arr.length;i++){
+            dist[i]=target-arr[i];
         }
-
-        int count = 0;
-        double maxTime = 0;
-
-        // Start from the car closest to target
-        for (int i = time.length - 1; i >= 0; i--) {
-
-            // This car cannot catch the fleet ahead
-            if (time[i] > maxTime) {
-                count++;
-                maxTime = time[i];
+        float time[]=new float[arr.length];
+        for(int i=0;i<dist.length;i++){
+            int sp=hm.get(arr[i]);
+            int d=dist[i];
+            time[i]=(float)d/sp;
+            System.out.println(time[i]);
+        }
+        Stack<Float>ss=new Stack<>();
+        for(int i=time.length-1;i>=0;i--){
+            float curr=time[i];
+            if(!ss.isEmpty() && ss.peek()>=curr){
+                continue;
+            }else{
+                ss.push(curr);
             }
         }
-
-        return count;
+        return ss.size();
     }
 }
