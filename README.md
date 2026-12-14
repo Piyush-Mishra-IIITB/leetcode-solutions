@@ -494,6 +494,7 @@
 | [0713-subarray-product-less-than-k](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0713-subarray-product-less-than-k) |
 | [0778-swim-in-rising-water](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0778-swim-in-rising-water) |
 | [0792-number-of-matching-subsequences](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0792-number-of-matching-subsequences) |
+| [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0852-peak-index-in-a-mountain-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0852-peak-index-in-a-mountain-array) |
 | [0875-koko-eating-bananas](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0875-koko-eating-bananas) |
 | [0902-numbers-at-most-n-given-digit-set](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0902-numbers-at-most-n-given-digit-set) |
@@ -752,6 +753,7 @@
 | [0815-bus-routes](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0815-bus-routes) |
 | [0817-linked-list-components](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0817-linked-list-components) |
 | [0821-shortest-distance-to-a-character](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0821-shortest-distance-to-a-character) |
+| [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0835-image-overlap](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0835-image-overlap) |
 | [0839-similar-string-groups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0839-similar-string-groups) |
 | [0845-longest-mountain-in-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0845-longest-mountain-in-array) |
@@ -1175,6 +1177,7 @@
 | [0767-reorganize-string](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0767-reorganize-string) |
 | [0769-max-chunks-to-make-sorted](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0769-max-chunks-to-make-sorted) |
 | [0792-number-of-matching-subsequences](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0792-number-of-matching-subsequences) |
+| [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0846-hand-of-straights](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0846-hand-of-straights) |
 | [0853-car-fleet](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0853-car-fleet) |
 | [0881-boats-to-save-people](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0881-boats-to-save-people) |
@@ -1558,6 +1561,7 @@
 | [0763-partition-labels](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0763-partition-labels) |
 | [0795-number-of-subarrays-with-bounded-maximum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0795-number-of-subarrays-with-bounded-maximum) |
 | [0821-shortest-distance-to-a-character](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0821-shortest-distance-to-a-character) |
+| [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0845-longest-mountain-in-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0845-longest-mountain-in-array) |
 | [0876-middle-of-the-linked-list](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0876-middle-of-the-linked-list) |
 | [0881-boats-to-save-people](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0881-boats-to-save-people) |
@@ -1919,6 +1923,7 @@
 | [0763-partition-labels](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0763-partition-labels) |
 | [0767-reorganize-string](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0767-reorganize-string) |
 | [0769-max-chunks-to-make-sorted](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0769-max-chunks-to-make-sorted) |
+| [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0846-hand-of-straights](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0846-hand-of-straights) |
 | [0881-boats-to-save-people](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0881-boats-to-save-people) |
 | [0921-minimum-add-to-make-parentheses-valid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0921-minimum-add-to-make-parentheses-valid) |
