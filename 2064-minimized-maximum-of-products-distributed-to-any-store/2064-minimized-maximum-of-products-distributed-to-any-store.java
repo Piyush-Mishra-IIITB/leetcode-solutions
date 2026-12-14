@@ -1,24 +1,28 @@
 class Solution {
     public int minimizedMaximum(int n, int[] arr) {
-        int start=1;
-        int end=-1;
+        int st=1;
+        int end=arr[0];
         for(int i=0;i<arr.length;i++){
             end=Math.max(end,arr[i]);
         }
-        while(start<=end){
-            int mid=start+(end-start)/2;
-            if(helper(mid,arr,n)){
+        while(st<=end){
+            int mid=st+(end-st)/2;
+            if(helper(arr,mid,n)){
                 end=mid-1;
             }else{
-                start=mid+1;
+                st=mid+1;
             }
         }
-        return start;
+        return st;
     }
-    public boolean helper(int possible,int arr[],int n){
+    public boolean helper(int arr[],int max,int n){
         int count=0;
         for(int i=0;i<arr.length;i++){
-            count+=(int)Math.ceil(arr[i]*1.0/possible);
+            if(arr[i]%max==0){
+                count+=arr[i]/max;
+            }else{
+                count+=arr[i]/max+1;
+            }
         }
         return count<=n;
     }
