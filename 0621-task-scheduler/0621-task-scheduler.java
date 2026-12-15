@@ -1,45 +1,55 @@
 class Solution {
     public class pair{
-        char c;
-        int t;
-        public pair(char c,int t){
-            this.c=c;
-            this.t=t;
+        char curr;
+        int times;
+        public pair(char curr,int times){
+            this.curr=curr;
+            this.times=times;
         }
     }
-    public int leastInterval(char[] tasks, int n) {
+    public class npair{
+        char curr;
+        int time;
+        int rem;
+        public npair(char curr,int time,int rem){
+            this.curr=curr;
+            this.time=time;
+            this.rem=rem;
+        }
+    }
+    public int leastInterval(char[] task, int n) {
+        PriorityQueue<pair>pq=new PriorityQueue<>((a,b)->b.times-a.times);
         HashMap<Character,Integer>hm=new HashMap<>();
-        PriorityQueue<pair>pq=new PriorityQueue<>((a,b)->b.t-a.t);
-        for(int i=0;i<tasks.length;i++){
-            char curr=tasks[i];
+        for(int i=0;i<task.length;i++){
+            char curr=task[i];
             if(hm.containsKey(curr)){
                 hm.put(curr,hm.get(curr)+1);
             }else{
                 hm.put(curr,1);
             }
         }
-        for(Character ch:hm.keySet()){
-            pq.add(new pair(ch,hm.get(ch)));
+        for(Character chc:hm.keySet()){
+            pq.add(new pair(chc,hm.get(chc)));
         }
-        int ans=0;
-        while(!pq.isEmpty()){
-            Queue<pair>qq=new LinkedList<>();
-            for(int i=0;i<=n;i++){
-                if(pq.isEmpty()==false){
-                    pair p=pq.poll();
-                    int d=p.t;
-                    char c=p.c;
-                    if(d>1){
-                       qq.add(new pair(c,d-1));
-                    }
-                }
-                if(!pq.isEmpty() || !qq.isEmpty()){
-                    ans++;}
+        Queue<npair>qq=new LinkedList<>();
+        int sec=0;
+        int op=0;
+        while(!pq.isEmpty() || !qq.isEmpty()){
+            if(!qq.isEmpty() && qq.peek().rem==sec){
+               
+                npair np=qq.poll();
+                pq.add(new pair(np.curr,np.time));
             }
-            while(!qq.isEmpty()){
-                pq.add(qq.poll());
+            if(!pq.isEmpty()){
+                 pair curOne=pq.poll();
+                 int val=curOne.times;
+                 if(val>1){
+                    qq.add(new npair(curOne.curr,val-1,sec+n+1));
+                 }
             }
+            op++;
+            sec++;
         }
-       return ans+1;
+        return op;
     }
 }
