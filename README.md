@@ -921,6 +921,7 @@
 | [2305-fair-distribution-of-cookies](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2305-fair-distribution-of-cookies) |
 | [2328-number-of-increasing-paths-in-a-grid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2328-number-of-increasing-paths-in-a-grid) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
+| [2335-minimum-amount-of-time-to-fill-cups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2335-minimum-amount-of-time-to-fill-cups) |
 | [2364-count-number-of-bad-pairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2364-count-number-of-bad-pairs) |
 | [2368-reachable-nodes-with-restrictions](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2368-reachable-nodes-with-restrictions) |
 | [2381-shifting-letters-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2381-shifting-letters-ii) |
@@ -1227,6 +1228,7 @@
 | [2285-maximum-total-importance-of-roads](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2285-maximum-total-importance-of-roads) |
 | [2300-successful-pairs-of-spells-and-potions](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2300-successful-pairs-of-spells-and-potions) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
+| [2335-minimum-amount-of-time-to-fill-cups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2335-minimum-amount-of-time-to-fill-cups) |
 | [2402-meeting-rooms-iii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2402-meeting-rooms-iii) |
 | [2410-maximum-matching-of-players-with-trainers](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2410-maximum-matching-of-players-with-trainers) |
 | [2448-minimum-cost-to-make-array-equal](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2448-minimum-cost-to-make-array-equal) |
@@ -1493,6 +1495,7 @@
 | [2285-maximum-total-importance-of-roads](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2285-maximum-total-importance-of-roads) |
 | [2290-minimum-obstacle-removal-to-reach-corner](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2290-minimum-obstacle-removal-to-reach-corner) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
+| [2335-minimum-amount-of-time-to-fill-cups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2335-minimum-amount-of-time-to-fill-cups) |
 | [2402-meeting-rooms-iii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2402-meeting-rooms-iii) |
 | [2558-take-gifts-from-the-richest-pile](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2558-take-gifts-from-the-richest-pile) |
 | [2577-minimum-time-to-visit-a-cell-in-a-grid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2577-minimum-time-to-visit-a-cell-in-a-grid) |
@@ -1967,6 +1970,7 @@
 | [2171-removing-minimum-number-of-magic-beans](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2171-removing-minimum-number-of-magic-beans) |
 | [2285-maximum-total-importance-of-roads](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2285-maximum-total-importance-of-roads) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
+| [2335-minimum-amount-of-time-to-fill-cups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2335-minimum-amount-of-time-to-fill-cups) |
 | [2384-largest-palindromic-number](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2384-largest-palindromic-number) |
 | [2410-maximum-matching-of-players-with-trainers](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2410-maximum-matching-of-players-with-trainers) |
 | [2448-minimum-cost-to-make-array-equal](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2448-minimum-cost-to-make-array-equal) |
