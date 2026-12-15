@@ -538,6 +538,7 @@
 | [2616-minimize-the-maximum-difference-of-pairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2616-minimize-the-maximum-difference-of-pairs) |
 | [2824-count-pairs-whose-sum-is-less-than-target](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2824-count-pairs-whose-sum-is-less-than-target) |
 | [2940-find-building-where-alice-and-bob-can-meet](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2940-find-building-where-alice-and-bob-can-meet) |
+| [3048-earliest-second-to-mark-indices-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3048-earliest-second-to-mark-indices-i) |
 | [3414-maximum-score-of-non-overlapping-intervals](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3414-maximum-score-of-non-overlapping-intervals) |
 | [3419-minimize-the-maximum-edge-weight-of-graph](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3419-minimize-the-maximum-edge-weight-of-graph) |
 | [3477-fruits-into-baskets-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3477-fruits-into-baskets-ii) |
@@ -955,6 +956,7 @@
 | [2976-minimum-cost-to-convert-string-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2976-minimum-cost-to-convert-string-i) |
 | [2996-smallest-missing-integer-greater-than-sequential-prefix-sum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2996-smallest-missing-integer-greater-than-sequential-prefix-sum) |
 | [3033-modify-the-matrix](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3033-modify-the-matrix) |
+| [3048-earliest-second-to-mark-indices-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3048-earliest-second-to-mark-indices-i) |
 | [3069-distribute-elements-into-two-arrays-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3069-distribute-elements-into-two-arrays-i) |
 | [3153-sum-of-digit-differences-of-all-pairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3153-sum-of-digit-differences-of-all-pairs) |
 | [3243-shortest-distance-after-road-addition-queries-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3243-shortest-distance-after-road-addition-queries-i) |
