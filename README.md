@@ -937,6 +937,7 @@
 | [2460-apply-operations-to-an-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2460-apply-operations-to-an-array) |
 | [2461-maximum-sum-of-distinct-subarrays-with-length-k](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2461-maximum-sum-of-distinct-subarrays-with-length-k) |
 | [2517-maximum-tastiness-of-candy-basket](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2517-maximum-tastiness-of-candy-basket) |
+| [2530-maximal-score-after-applying-k-operations](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2530-maximal-score-after-applying-k-operations) |
 | [2536-increment-submatrices-by-one](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2536-increment-submatrices-by-one) |
 | [2537-count-the-number-of-good-subarrays](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2537-count-the-number-of-good-subarrays) |
 | [2558-take-gifts-from-the-richest-pile](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2558-take-gifts-from-the-richest-pile) |
@@ -1518,6 +1519,7 @@
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
 | [2335-minimum-amount-of-time-to-fill-cups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2335-minimum-amount-of-time-to-fill-cups) |
 | [2402-meeting-rooms-iii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2402-meeting-rooms-iii) |
+| [2530-maximal-score-after-applying-k-operations](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2530-maximal-score-after-applying-k-operations) |
 | [2558-take-gifts-from-the-richest-pile](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2558-take-gifts-from-the-richest-pile) |
 | [2577-minimum-time-to-visit-a-cell-in-a-grid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2577-minimum-time-to-visit-a-cell-in-a-grid) |
 | [2593-find-score-of-an-array-after-marking-all-elements](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2593-find-score-of-an-array-after-marking-all-elements) |
@@ -2003,6 +2005,7 @@
 | [2448-minimum-cost-to-make-array-equal](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2448-minimum-cost-to-make-array-equal) |
 | [2472-maximum-number-of-non-overlapping-palindrome-substrings](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2472-maximum-number-of-non-overlapping-palindrome-substrings) |
 | [2517-maximum-tastiness-of-candy-basket](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2517-maximum-tastiness-of-candy-basket) |
+| [2530-maximal-score-after-applying-k-operations](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2530-maximal-score-after-applying-k-operations) |
 | [2616-minimize-the-maximum-difference-of-pairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2616-minimize-the-maximum-difference-of-pairs) |
 | [3014-minimum-number-of-pushes-to-type-word-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3014-minimum-number-of-pushes-to-type-word-i) |
 | [3016-minimum-number-of-pushes-to-type-word-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3016-minimum-number-of-pushes-to-type-word-ii) |
