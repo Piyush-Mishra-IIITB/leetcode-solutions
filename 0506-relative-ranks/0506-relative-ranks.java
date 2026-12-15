@@ -1,31 +1,25 @@
 class Solution {
     public String[] findRelativeRanks(int[] score) {
-        String[] ans = new String[score.length];
+        int arr[] = score.clone();
+        Arrays.sort(arr);
 
-        for (int i = 0; i < score.length; i++) {
-            int rank = helper(score, score[i]);
+        HashMap<Integer,String> hm = new HashMap<>();
 
-            if (rank == 1)
-                ans[i] = "Gold Medal";
-            else if (rank == 2)
-                ans[i] = "Silver Medal";
-            else if (rank == 3)
-                ans[i] = "Bronze Medal";
-            else
-                ans[i] = String.valueOf(rank);
+        for(int i = arr.length-1; i >= 0; i--) {
+            int rank = arr.length-i;
+
+            if(rank == 1) hm.put(arr[i],"Gold Medal");
+            else if(rank == 2) hm.put(arr[i],"Silver Medal");
+            else if(rank == 3) hm.put(arr[i],"Bronze Medal");
+            else hm.put(arr[i],Integer.toString(rank));
         }
 
-        return ans;
-    }
+        String a[] = new String[score.length];
 
-    public int helper(int[] arr, int val) {
-        int rank = 1;
-
-        for (int x : arr) {
-            if (x > val)
-                rank++;
+        for(int i = 0; i < score.length; i++) {
+            a[i] = hm.get(score[i]);
         }
 
-        return rank;
+        return a;
     }
 }
