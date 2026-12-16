@@ -969,6 +969,7 @@
 | [2996-smallest-missing-integer-greater-than-sequential-prefix-sum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2996-smallest-missing-integer-greater-than-sequential-prefix-sum) |
 | [3033-modify-the-matrix](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3033-modify-the-matrix) |
 | [3048-earliest-second-to-mark-indices-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3048-earliest-second-to-mark-indices-i) |
+| [3066-minimum-operations-to-exceed-threshold-value-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3066-minimum-operations-to-exceed-threshold-value-ii) |
 | [3069-distribute-elements-into-two-arrays-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3069-distribute-elements-into-two-arrays-i) |
 | [3092-most-frequent-ids](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3092-most-frequent-ids) |
 | [3153-sum-of-digit-differences-of-all-pairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3153-sum-of-digit-differences-of-all-pairs) |
@@ -1535,6 +1536,7 @@
 | [2577-minimum-time-to-visit-a-cell-in-a-grid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2577-minimum-time-to-visit-a-cell-in-a-grid) |
 | [2593-find-score-of-an-array-after-marking-all-elements](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2593-find-score-of-an-array-after-marking-all-elements) |
 | [2940-find-building-where-alice-and-bob-can-meet](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2940-find-building-where-alice-and-bob-can-meet) |
+| [3066-minimum-operations-to-exceed-threshold-value-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3066-minimum-operations-to-exceed-threshold-value-ii) |
 | [3092-most-frequent-ids](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3092-most-frequent-ids) |
 | [3123-find-edges-in-shortest-paths](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3123-find-edges-in-shortest-paths) |
 | [3286-find-a-safe-walk-through-a-grid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3286-find-a-safe-walk-through-a-grid) |
@@ -1877,6 +1879,7 @@
 | [2558-take-gifts-from-the-richest-pile](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2558-take-gifts-from-the-richest-pile) |
 | [2593-find-score-of-an-array-after-marking-all-elements](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2593-find-score-of-an-array-after-marking-all-elements) |
 | [2751-robot-collisions](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2751-robot-collisions) |
+| [3066-minimum-operations-to-exceed-threshold-value-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3066-minimum-operations-to-exceed-threshold-value-ii) |
 | [3069-distribute-elements-into-two-arrays-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3069-distribute-elements-into-two-arrays-i) |
 | [3222-find-the-winning-player-in-coin-game](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3222-find-the-winning-player-in-coin-game) |
 | [3360-stone-removal-game](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3360-stone-removal-game) |
