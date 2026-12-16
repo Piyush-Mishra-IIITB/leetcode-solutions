@@ -1,36 +1,51 @@
+
 class Solution {
-    int parent[];
-    public int find(int x) {
-        if (parent[x] == x) {
-            return x;
+    public class pair {
+        int fir;
+        int sec;
+
+        public pair(int fir, int sec) {
+            this.fir = fir;
+            this.sec = sec;
         }
-        return parent[x] = find(parent[x]);
     }
+
     public int maxEvents(int[][] arr) {
-        Arrays.sort(arr,(a,b)->{
-            if(a[1]!=b[1]){return a[1]-b[1];}
-            return a[0]-b[0];
-        });
-        int maxDay = 0;
-        for (int[] event : arr) {
-            maxDay = Math.max(maxDay, event[1]);
+        Arrays.sort(arr, (a, b) -> a[0] - b[0]);
+
+        PriorityQueue<pair> pq = new PriorityQueue<>(
+            (a, b) -> a.fir - b.fir
+        );
+
+        PriorityQueue<pair> pq2 = new PriorityQueue<>(
+            (a, b) -> a.sec - b.sec
+        );
+
+        for (int i = 0; i < arr.length; i++) {
+            pq.add(new pair(arr[i][0], arr[i][1]));
         }
-        parent = new int[maxDay + 2];
-        for (int i = 1; i <= maxDay + 1; i++) {
-            parent[i] = i;
+
+        int day = 1;
+        int op = 0;
+
+        while (!pq.isEmpty() || !pq2.isEmpty()) {
+
+            while (!pq.isEmpty() && pq.peek().fir <= day) {
+                pq2.add(pq.poll());
+            }
+
+            while (!pq2.isEmpty() && pq2.peek().sec < day) {
+                pq2.poll();
+            }
+
+            if (!pq2.isEmpty()) {
+                pq2.poll();
+                op++;
+            }
+
+            day++;
         }
-        int length=0;
-        for(int i=0;i<arr.length;i++){
-            int a[]=arr[i];
-            int u=a[0];
-            int v=a[1];
-           
-           int day = find(u);
-           if(day<=v){
-             length++;
-             parent[day]=find(day+1);
-           }
-        }
-        return length;
+
+        return op;
     }
 }
