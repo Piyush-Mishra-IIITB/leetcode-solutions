@@ -969,6 +969,7 @@
 | [3033-modify-the-matrix](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3033-modify-the-matrix) |
 | [3048-earliest-second-to-mark-indices-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3048-earliest-second-to-mark-indices-i) |
 | [3069-distribute-elements-into-two-arrays-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3069-distribute-elements-into-two-arrays-i) |
+| [3092-most-frequent-ids](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3092-most-frequent-ids) |
 | [3153-sum-of-digit-differences-of-all-pairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3153-sum-of-digit-differences-of-all-pairs) |
 | [3243-shortest-distance-after-road-addition-queries-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3243-shortest-distance-after-road-addition-queries-i) |
 | [3285-find-indices-of-stable-mountains](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3285-find-indices-of-stable-mountains) |
@@ -1123,6 +1124,7 @@
 | [2996-smallest-missing-integer-greater-than-sequential-prefix-sum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2996-smallest-missing-integer-greater-than-sequential-prefix-sum) |
 | [3016-minimum-number-of-pushes-to-type-word-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3016-minimum-number-of-pushes-to-type-word-ii) |
 | [3090-maximum-length-substring-with-two-occurrences](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3090-maximum-length-substring-with-two-occurrences) |
+| [3092-most-frequent-ids](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3092-most-frequent-ids) |
 | [3153-sum-of-digit-differences-of-all-pairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3153-sum-of-digit-differences-of-all-pairs) |
 | [3381-maximum-subarray-sum-with-length-divisible-by-k](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3381-maximum-subarray-sum-with-length-divisible-by-k) |
 | [3483-unique-3-digit-even-numbers](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3483-unique-3-digit-even-numbers) |
@@ -1531,6 +1533,7 @@
 | [2577-minimum-time-to-visit-a-cell-in-a-grid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2577-minimum-time-to-visit-a-cell-in-a-grid) |
 | [2593-find-score-of-an-array-after-marking-all-elements](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2593-find-score-of-an-array-after-marking-all-elements) |
 | [2940-find-building-where-alice-and-bob-can-meet](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2940-find-building-where-alice-and-bob-can-meet) |
+| [3092-most-frequent-ids](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3092-most-frequent-ids) |
 | [3123-find-edges-in-shortest-paths](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3123-find-edges-in-shortest-paths) |
 | [3286-find-a-safe-walk-through-a-grid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3286-find-a-safe-walk-through-a-grid) |
 | [3341-find-minimum-time-to-reach-last-room-i](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3341-find-minimum-time-to-reach-last-room-i) |
@@ -1914,6 +1917,7 @@
 | [0456-132-pattern](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0456-132-pattern) |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
 | [1818-minimum-absolute-sum-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1818-minimum-absolute-sum-difference) |
+| [3092-most-frequent-ids](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3092-most-frequent-ids) |
 | [3477-fruits-into-baskets-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3477-fruits-into-baskets-ii) |
 | [3479-fruits-into-baskets-iii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/3479-fruits-into-baskets-iii) |
 ## Design
