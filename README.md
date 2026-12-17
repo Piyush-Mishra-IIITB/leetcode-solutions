@@ -921,6 +921,7 @@
 | [2176-count-equal-and-divisible-pairs-in-an-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2176-count-equal-and-divisible-pairs-in-an-array) |
 | [2187-minimum-time-to-complete-trips](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2187-minimum-time-to-complete-trips) |
 | [2200-find-all-k-distant-indices-in-an-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2200-find-all-k-distant-indices-in-an-array) |
+| [2208-minimum-operations-to-halve-array-sum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2208-minimum-operations-to-halve-array-sum) |
 | [2218-maximum-value-of-k-coins-from-piles](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2218-maximum-value-of-k-coins-from-piles) |
 | [2221-find-triangular-sum-of-an-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2221-find-triangular-sum-of-an-array) |
 | [2226-maximum-candies-allocated-to-k-children](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2226-maximum-candies-allocated-to-k-children) |
@@ -1546,6 +1547,7 @@
 | [1705-maximum-number-of-eaten-apples](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1705-maximum-number-of-eaten-apples) |
 | [1792-maximum-average-pass-ratio](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1792-maximum-average-pass-ratio) |
 | [1834-single-threaded-cpu](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1834-single-threaded-cpu) |
+| [2208-minimum-operations-to-halve-array-sum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2208-minimum-operations-to-halve-array-sum) |
 | [2285-maximum-total-importance-of-roads](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2285-maximum-total-importance-of-roads) |
 | [2290-minimum-obstacle-removal-to-reach-corner](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2290-minimum-obstacle-removal-to-reach-corner) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
@@ -2036,6 +2038,7 @@
 | [2091-removing-minimum-and-maximum-from-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2091-removing-minimum-and-maximum-from-array) |
 | [2144-minimum-cost-of-buying-candies-with-discount](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2144-minimum-cost-of-buying-candies-with-discount) |
 | [2171-removing-minimum-number-of-magic-beans](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2171-removing-minimum-number-of-magic-beans) |
+| [2208-minimum-operations-to-halve-array-sum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2208-minimum-operations-to-halve-array-sum) |
 | [2285-maximum-total-importance-of-roads](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2285-maximum-total-importance-of-roads) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
 | [2335-minimum-amount-of-time-to-fill-cups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2335-minimum-amount-of-time-to-fill-cups) |
