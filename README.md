@@ -892,6 +892,7 @@
 | [1870-minimum-speed-to-arrive-on-time](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1870-minimum-speed-to-arrive-on-time) |
 | [1901-find-a-peak-element-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1901-find-a-peak-element-ii) |
 | [1926-nearest-exit-from-entrance-in-maze](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1926-nearest-exit-from-entrance-in-maze) |
+| [1942-the-number-of-the-smallest-unoccupied-chair](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1942-the-number-of-the-smallest-unoccupied-chair) |
 | [1967-number-of-strings-that-appear-as-substrings-in-word](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1967-number-of-strings-that-appear-as-substrings-in-word) |
 | [1979-find-greatest-common-divisor-of-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1979-find-greatest-common-divisor-of-array) |
 | [1981-minimize-the-difference-between-target-and-chosen-elements](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1981-minimize-the-difference-between-target-and-chosen-elements) |
@@ -1111,6 +1112,7 @@
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 | [1814-count-nice-pairs-in-an-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1814-count-nice-pairs-in-an-array) |
 | [1876-substrings-of-size-three-with-distinct-characters](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1876-substrings-of-size-three-with-distinct-characters) |
+| [1942-the-number-of-the-smallest-unoccupied-chair](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1942-the-number-of-the-smallest-unoccupied-chair) |
 | [2006-count-number-of-pairs-with-absolute-difference-k](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2006-count-number-of-pairs-with-absolute-difference-k) |
 | [2008-maximum-earnings-from-taxi](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2008-maximum-earnings-from-taxi) |
 | [2068-check-whether-two-strings-are-almost-equivalent](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2068-check-whether-two-strings-are-almost-equivalent) |
@@ -1547,6 +1549,7 @@
 | [1705-maximum-number-of-eaten-apples](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1705-maximum-number-of-eaten-apples) |
 | [1792-maximum-average-pass-ratio](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1792-maximum-average-pass-ratio) |
 | [1834-single-threaded-cpu](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1834-single-threaded-cpu) |
+| [1942-the-number-of-the-smallest-unoccupied-chair](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1942-the-number-of-the-smallest-unoccupied-chair) |
 | [2208-minimum-operations-to-halve-array-sum](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2208-minimum-operations-to-halve-array-sum) |
 | [2285-maximum-total-importance-of-roads](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2285-maximum-total-importance-of-roads) |
 | [2290-minimum-obstacle-removal-to-reach-corner](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2290-minimum-obstacle-removal-to-reach-corner) |
