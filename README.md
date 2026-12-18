@@ -332,6 +332,7 @@
 | [0044-wildcard-matching](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0044-wildcard-matching) |
 | [0049-group-anagrams](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0049-group-anagrams) |
 | [0058-length-of-last-word](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0058-length-of-last-word) |
+| [0067-add-binary](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0067-add-binary) |
 | [0071-simplify-path](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0071-simplify-path) |
 | [0072-edit-distance](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0072-edit-distance) |
 | [0076-minimum-window-substring](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0076-minimum-window-substring) |
@@ -1343,6 +1344,7 @@
 | [0060-permutation-sequence](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0060-permutation-sequence) |
 | [0062-unique-paths](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0062-unique-paths) |
 | [0066-plus-one](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0066-plus-one) |
+| [0067-add-binary](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0067-add-binary) |
 | [0069-sqrtx](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0069-sqrtx) |
 | [0070-climbing-stairs](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0070-climbing-stairs) |
 | [0150-evaluate-reverse-polish-notation](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0150-evaluate-reverse-polish-notation) |
@@ -1727,6 +1729,7 @@
 ## Bit Manipulation
 |  |
 | ------- |
+| [0067-add-binary](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0067-add-binary) |
 | [0078-subsets](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0078-subsets) |
 | [0090-subsets-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0090-subsets-ii) |
 | [0136-single-number](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0136-single-number) |
@@ -1886,6 +1889,7 @@
 |  |
 | ------- |
 | [0043-multiply-strings](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0043-multiply-strings) |
+| [0067-add-binary](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0067-add-binary) |
 | [0415-add-strings](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0415-add-strings) |
 | [0682-baseball-game](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0682-baseball-game) |
 | [0735-asteroid-collision](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0735-asteroid-collision) |
