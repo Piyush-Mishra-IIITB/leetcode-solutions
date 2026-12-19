@@ -1,29 +1,28 @@
 class Solution {
-    
-    static final long MOD = 1000000007;
-    
-    public int countGoodNumbers(long n) {
-        long first = n / 2;          
-        long second = n - first;     
-        
-        long ans = (pow(5, second) * pow(4, first)) % MOD;
-        
-        return (int) ans;
-    }
-    
-    public long pow(long base, long exp) {
-        
+    static long mod = 1000000007;
+
+    public long power(long a, long b) {
         long ans = 1;
-        
-        while (exp > 0) {
-            
-            if (exp % 2 == 1) {
-                ans = (ans * base) % MOD;
+
+        while (b > 0) {
+            if (b % 2 == 1) {
+                ans = (ans * a) % mod;
             }
-            
-            base = (base * base) % MOD;
-            exp = exp / 2;
+
+            a = (a * a) % mod;
+            b /= 2;
         }
+
         return ans;
+    }
+
+    public int countGoodNumbers(long n) {
+        long even = (n + 1) / 2;
+        long odd = n / 2;
+
+        long a = power(5, even);
+        long b = power(4, odd);
+
+        return (int)((a * b) % mod);
     }
 }
