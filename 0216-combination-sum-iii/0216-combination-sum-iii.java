@@ -1,34 +1,28 @@
 class Solution {
     public List<List<Integer>> combinationSum3(int k, int n) {
-        List<List<Integer>>ans=new ArrayList<>();
+        List<List<Integer>>op=new ArrayList<>();
         List<Integer>ll=new ArrayList<>();
-        boolean vis[]=new boolean[10];
-        helper(k,n,ans,ll,n,vis);
-        HashSet<List<Integer>> a=new HashSet<>();
-        for(int i=0;i<ans.size();i++){
-            a.add(ans.get(i));
-        }
-        List<List<Integer>>op=new ArrayList<>(a);
+        helper(op,ll,1,n,k);
         return op;
     }
-    public void helper(int k,int n,List<List<Integer>> ans,List<Integer>ll,int sum,boolean vis[]){
-        if(sum<0){
-            return;
-        }
-        if(ll.size()==k && sum==0){
-            List<Integer>l=new ArrayList<>(ll);
-            Collections.sort(l);
-            ans.add(new ArrayList<>(l));
-            return;
-        }
-        for(int i=1;i<=9;i++){
-            if(vis[i]==false){
-                ll.add(i);
-                vis[i]=true;
-                helper(k,n,ans,ll,sum-i,vis);
-                ll.remove(ll.size()-1);
-                vis[i]=false;
+    public void helper(List<List<Integer>>op,List<Integer>ll,int ind,int targ,int k){
+        if(targ==0){
+            if(ll.size()==k){
+                 op.add(new ArrayList<>(ll));
             }
+            return;
+        }
+        if(ind>9){
+            return;
+        }
+        if(ind<9){
+            helper(op,ll,ind+1,targ,k);
+        }
+        if(ind<=targ && ll.size()<k){
+            ll.add(ind);
+            int newt=targ-ind;
+            helper(op,ll,ind+1,newt,k);
+            ll.remove(ll.size()-1);
         }
     }
 }
