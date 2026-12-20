@@ -1,22 +1,28 @@
 class Solution {
     public int maximum69Number (int n) {
-        StringBuilder sb=new StringBuilder();
-        while(n>0){
-            sb.append(n%10);
-            n=n/10;
-        }
-        sb.reverse();
-        int val=1;
-        StringBuilder sb2=new StringBuilder();
-        for(int i=0;i<sb.length();i++){
-            char c=sb.charAt(i);
-            if(c=='6' && val>0){
-                sb2.append('9');
-                val--;
-            }else{
-              sb2.append(c);
+           StringBuilder sb=new StringBuilder();
+           int val=0;
+           while(n>0){
+              
+             sb.append(n%10);
+             n=n/10;
+          }
+          sb.reverse();
+          for(int i=0;i<sb.length();i++){
+          
+            char curr=sb.charAt(i);
+             System.out.println(curr+","+i);
+            if(curr=='6'){
+                sb.setCharAt(i,'9');
+                break;
             }
-        }
-        return Integer.parseInt(sb2.toString());
+          }
+          int op = 0;
+for (int i = 0; i < sb.length(); i++) {
+    char curr = sb.charAt(i);
+    op = op * 10 + (curr - '0');
+}
+          return op;
+       
     }
 }
