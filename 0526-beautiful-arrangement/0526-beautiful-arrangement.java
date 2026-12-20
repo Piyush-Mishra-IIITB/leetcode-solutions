@@ -1,31 +1,25 @@
 class Solution {
     public int countArrangement(int n) {
         int arr[]=new int[n];
-
-        for(int i=1;i<=n;i++){
-            arr[i-1]=i;
-        }
-        List<Integer>ll=new ArrayList<>();
-        boolean vis[]=new boolean[n];
-        return helper(0,arr,ll,vis);
-    }
-    public int helper(int ind,int arr[],List<Integer>ll,boolean vis[]){
-        if(ind==arr.length){
-               return 1;
-        }
-        int ans=0;
         for(int i=0;i<arr.length;i++){
-            if(vis[i]==false && (arr[i] % (ind+1) == 0 || (ind+1) % arr[i] == 0)){
-                vis[i]=true;
-                ll.add(arr[i]);
-                ans+=helper(ind+1,arr,ll,vis);
-                ll.remove(ll.size()-1);
-                vis[i]=false;
+            arr[i]=i+1;
+        }
+        HashSet<Integer>hs=new HashSet<>();
+        return helper(hs,arr);
+    }
+    public int helper(HashSet<Integer>hs,int arr[]){
+        if(hs.size()==arr.length){
+            return 1;
+        }
+        int pos=hs.size()+1;
+        int a=0;
+        for(int i=0;i<arr.length;i++){
+            if((((pos)%arr[i])==0 || arr[i]%(pos)==0)&& hs.contains(arr[i])==false){
+                hs.add(arr[i]);
+                a+=helper(hs,arr);
+                hs.remove(arr[i]);
             }
-            
-        } 
-        return ans;  
-     }
-
-    
+        }
+        return a;
+    }
 }
