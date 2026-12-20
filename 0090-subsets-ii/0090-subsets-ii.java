@@ -1,21 +1,20 @@
 class Solution {
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        List<List<Integer>> ans = new ArrayList<>(); 
-        List<Integer> list = new ArrayList<>();  
-        Arrays.sort(nums);   
-        helper(0, nums, list, ans);
-        return ans;
+        Arrays.sort(nums);
+        List<Integer>ll=new ArrayList<>();
+        List<List<Integer>>op=new ArrayList<>();
+        helper(0,nums,op,ll);
+        return op;
     }
-    public static void helper(int index,int arr[],List<Integer> list,List<List<Integer>> ans){
-       ans.add(new ArrayList<>(list));
-       for(int i=index;i<arr.length;i++){
-        if(i>index && arr[i]==arr[i-1]){
-            continue;
+    public void helper(int ind,int arr[],List<List<Integer>>op,List<Integer>ll){
+        op.add(new ArrayList<>(ll));
+        for(int i=ind;i<arr.length;i++){
+            if(i>ind && arr[i]==arr[i-1]){
+                continue;
+            }
+            ll.add(arr[i]);
+            helper(i+1,arr,op,ll);
+            ll.remove(ll.size()-1);
         }
-        list.add(arr[i]);
-        helper(i+1,arr,list,ans);
-        list.remove(list.size()-1);
-       }
-
     }
 }
