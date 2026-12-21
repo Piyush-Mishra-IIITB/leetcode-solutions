@@ -1,24 +1,19 @@
 class Solution {
     public int numRescueBoats(int[] arr, int limit) {
-        List<Integer>ll=new ArrayList<>();
-        for(int i=0;i<arr.length;i++){
-            ll.add(arr[i]);
-        }
-        Collections.sort(ll);
-        Collections.reverse(ll);
+        Arrays.sort(arr);
+        int op=0;
         int i=0;
-        int j=ll.size()-1;
-        int ans=0;
-         while(i<=j){
-            if(ll.get(i)+ll.get(j)<=limit){
+        int j=arr.length-1;
+        while(i<=j){
+            if(arr[i]+arr[j]<=limit){
+                i++;
                 j--;
-                i++;
+                op++;
             }else{
-                i++;
+                op++;
+                j--;
             }
-            ans++;
-         }
-         return ans;
-
+        }
+        return op;
     }
 }
