@@ -1,52 +1,42 @@
 class Solution {
-    public int maxNumberOfFamilies(int n, int[][] reservedSeats) {
+    public int maxNumberOfFamilies(int n, int[][] arr) {
 
-        HashMap<Integer, List<Integer>> hm = new HashMap<>();
+        HashMap<Integer, boolean[]> hm = new HashMap<>();
 
-        for (int[] a : reservedSeats) {
-            int u = a[0];
-            int v = a[1];
-
-            hm.putIfAbsent(u, new ArrayList<>());
-            hm.get(u).add(v);
+        for (int[] a : arr) {
+            hm.putIfAbsent(a[0], new boolean[11]);
+            hm.get(a[0])[a[1]] = true;
         }
 
-        int count = (n - hm.size()) * 2;
+        int op = 0;
 
-        for (List<Integer> ll : hm.values()) {
+        for (boolean[] seats : hm.values()) {
 
-            boolean first = true;
-            boolean second = true;
-            boolean third = true;
+            boolean left = true;
+            boolean middle = true;
+            boolean right = true;
 
-            for (int j = 2; j <= 5; j++) {
-                if (ll.contains(j)) {
-                    first = false;
-                    break;
-                }
+            for (int i = 2; i <= 5; i++) {
+                if (seats[i]) left = false;
             }
 
-            for (int j = 4; j <= 7; j++) {
-                if (ll.contains(j)) {
-                    second = false;
-                    break;
-                }
+            for (int i = 4; i <= 7; i++) {
+                if (seats[i]) middle = false;
             }
 
-            for (int j = 6; j <= 9; j++) {
-                if (ll.contains(j)) {
-                    third = false;
-                    break;
-                }
+            for (int i = 6; i <= 9; i++) {
+                if (seats[i]) right = false;
             }
 
-            if (first && third) {
-                count += 2;
-            } else if (first || second || third) {
-                count += 1;
+            if (left && right) {
+                op += 2;
+            } else if (left || middle || right) {
+                op++;
             }
         }
 
-        return count;
+        op += (n - hm.size()) * 2;
+
+        return op;
     }
 }
