@@ -436,6 +436,7 @@
 | [2381-shifting-letters-ii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2381-shifting-letters-ii) |
 | [2384-largest-palindromic-number](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2384-largest-palindromic-number) |
 | [2390-removing-stars-from-a-string](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2390-removing-stars-from-a-string) |
+| [2405-optimal-partition-of-string](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2405-optimal-partition-of-string) |
 | [2409-count-days-spent-together](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2409-count-days-spent-together) |
 | [2472-maximum-number-of-non-overlapping-palindrome-substrings](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2472-maximum-number-of-non-overlapping-palindrome-substrings) |
 | [2483-minimum-penalty-for-a-shop](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2483-minimum-penalty-for-a-shop) |
@@ -1142,6 +1143,7 @@
 | [2384-largest-palindromic-number](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2384-largest-palindromic-number) |
 | [2385-amount-of-time-for-binary-tree-to-be-infected](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2385-amount-of-time-for-binary-tree-to-be-infected) |
 | [2402-meeting-rooms-iii](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2402-meeting-rooms-iii) |
+| [2405-optimal-partition-of-string](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2405-optimal-partition-of-string) |
 | [2461-maximum-sum-of-distinct-subarrays-with-length-k](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2461-maximum-sum-of-distinct-subarrays-with-length-k) |
 | [2512-reward-top-k-students](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2512-reward-top-k-students) |
 | [2537-count-the-number-of-good-subarrays](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2537-count-the-number-of-good-subarrays) |
@@ -2091,6 +2093,7 @@
 | [2333-minimum-sum-of-squared-difference](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2333-minimum-sum-of-squared-difference) |
 | [2335-minimum-amount-of-time-to-fill-cups](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2335-minimum-amount-of-time-to-fill-cups) |
 | [2384-largest-palindromic-number](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2384-largest-palindromic-number) |
+| [2405-optimal-partition-of-string](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2405-optimal-partition-of-string) |
 | [2410-maximum-matching-of-players-with-trainers](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2410-maximum-matching-of-players-with-trainers) |
 | [2448-minimum-cost-to-make-array-equal](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2448-minimum-cost-to-make-array-equal) |
 | [2472-maximum-number-of-non-overlapping-palindrome-substrings](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2472-maximum-number-of-non-overlapping-palindrome-substrings) |
