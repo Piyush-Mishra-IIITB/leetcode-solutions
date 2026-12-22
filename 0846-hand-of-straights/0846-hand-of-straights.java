@@ -1,37 +1,43 @@
 class Solution {
-    public boolean isNStraightHand(int[] hand, int gs) {
-        Arrays.sort(hand);
-        if(hand.length%gs!=0){
-            return false;
-        }
+    public boolean isNStraightHand(int[] arr, int k) {
+         Arrays.sort(arr);
+        PriorityQueue<Integer>pq=new PriorityQueue<>();
         HashMap<Integer,Integer>hm=new HashMap<>();
-        for(int i=0;i<hand.length;i++){
-            int curr=hand[i];
-            if(hm.containsKey(curr)){
-                hm.put(curr,hm.get(curr)+1);
+        for(int i=0;i<arr.length;i++){
+            pq.add(arr[i]);
+            if(hm.containsKey(arr[i])){
+                hm.put(arr[i],hm.get(arr[i])+1);
             }else{
-                hm.put(curr,1);
+                hm.put(arr[i],1);
             }
         }
-        int length=0;
-        for(int i=0;i<hand.length;i++){
-             int curr=hand[i];
-             if(!hm.containsKey(curr)){
-                continue;
-             }
-             for(int j=curr;j<curr+gs;j++){
-                System.out.println(j);
-                if(hm.containsKey(j)){
-                    int val=hm.get(j);
-                    hm.remove(j);
-                    if(val>1){
-                      hm.put(j,val-1);
-                    }
-                }else{
-                    return false;
+        while(hm.size()>0){
+              int top=pq.poll();
+              System.out.println(top);
+              if(hm.containsKey(top)==false){
+                  continue;
+              }else{
+                   int t=hm.get(top);
+                   hm.remove(top);
+                   if(t>1){
+                    hm.put(top,t-1);
+                   }
+                    
+                   for(int i=top+1;i<top+k;i++){
+                    
+                      if(hm.containsKey(i)==false){
+                        return false;
+                      }else{
+                        int gt=hm.get(i);
+                        hm.remove(i);
+                        if(gt>1){
+                            hm.put(i,gt-1);
+                        }
+                      }
                 }
-            }
-
+              }
+            
+            
         }
         return true;
     }
