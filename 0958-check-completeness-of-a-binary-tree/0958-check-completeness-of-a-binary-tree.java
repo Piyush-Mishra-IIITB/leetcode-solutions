@@ -15,24 +15,34 @@
  */
 class Solution {
     public boolean isCompleteTree(TreeNode root) {
+        if(root==null){
+            return true;
+        }
+        List<List<TreeNode>>op=new ArrayList<>();
         Queue<TreeNode>qq=new LinkedList<>();
         qq.add(root);
-        boolean past=false;
         while(!qq.isEmpty()){
-            int size=qq.size();
-            for(int i=0;i<size;i++){
-                TreeNode curr=qq.poll();
-                if(curr==null){
-                    past=true;
+               int size=qq.size();
+               List<TreeNode>ll=new ArrayList<>();
+               for(int i=0;i<size;i++){
+                    TreeNode curr=qq.poll();
+                    ll.add(curr);
+                    if(curr!=null){
+                        qq.add(curr.left);
+                       qq.add(curr.right);
+                    }    
+               }
+             op.add(ll);
+        }
+        boolean nul=false;
+        for(List<TreeNode>l:op){
+            for(int i=0;i<l.size();i++){
+                if(l.get(i)==null){
+                    nul=true;
                 }
-                if(curr!=null && past==true){
+                else if(l.get(i)!=null && nul==true){
                     return false;
                 }
-                if(curr!=null){
-                   qq.add(curr.left);
-                   qq.add(curr.right);
-                }
-                
             }
         }
         return true;
