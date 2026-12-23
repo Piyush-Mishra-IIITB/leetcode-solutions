@@ -13,31 +13,19 @@
  *     }
  * }
  */
-
-// morris traversal
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
-         List<Integer>ll=new ArrayList<>();
-        if(root==null){
-            return ll;
-        }
-      while(root!=null){
-            if(root.left==null){
-            ll.add(root.val);
-            root=root.right;
-        }else{
-            TreeNode curr=root.left;
-            TreeNode a=root;
-            while(curr.right!=null){
-                curr=curr.right;
-            }
-            curr.right=root;
-            root=root.left;
-            a.left=null;
-        }
-      } 
+        List<Integer>ll=new ArrayList<>();
+        helper(ll,root);
         return ll;
-
     }
-   
+    public void helper(List<Integer>ll,TreeNode root){
+        if(root==null){
+            return;
+        }
+        
+        helper(ll,root.left);
+        ll.add(root.val);
+        helper(ll,root.right);
+    }
 }
