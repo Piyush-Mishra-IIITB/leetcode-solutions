@@ -15,35 +15,21 @@
  */
 class Solution {
     public boolean isSubtree(TreeNode root, TreeNode subRoot) {
-       return helper(root,subRoot);
+        if(root == null) return false;
+        if(isSame(root, subRoot)) return true;
+
+        return isSubtree(root.left, subRoot) ||
+               isSubtree(root.right, subRoot);
     }
-    public boolean helper(TreeNode root,TreeNode com){
-        if(root==null){
-            return false;
-        }
-        if(helper2(root,com)){
-              return true ;
-        }
-        boolean left=helper(root.left,com);
-        boolean right=helper(root.right,com);
-        return left|| right;
-    }
-    public boolean helper2(TreeNode root,TreeNode com){
-        if(root==null && com==null){
-            return true;
-        }
-        if(root==null && com!=null){
-            return false;
-        }
-        if(root!=null && com==null){
-            return false;
-        }
-        if(root.val!=com.val){
-            return false;
-        }
-        
-       boolean left=helper2(root.left,com.left);
-       boolean right=helper2(root.right,com.right);
-       return left && right;
+
+    public boolean isSame(TreeNode root, TreeNode subRoot) {
+        if(root == null && subRoot == null) return true;
+
+        if(root == null || subRoot == null) return false;
+
+        if(root.val != subRoot.val) return false;
+
+        return isSame(root.left, subRoot.left) &&
+               isSame(root.right, subRoot.right);
     }
 }
