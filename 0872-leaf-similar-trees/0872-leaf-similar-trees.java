@@ -15,30 +15,30 @@
  */
 class Solution {
     public boolean leafSimilar(TreeNode root1, TreeNode root2) {
-        List<TreeNode>l1=new ArrayList<>();
-         List<TreeNode>l2=new ArrayList<>();
-         helper(l1,root1);
-         helper(l2,root2);
-         if(l1.size()!=l2.size()){
+        List<Integer>ll=new ArrayList<>();
+        List<Integer>l=new ArrayList<>();
+        helper(root1,ll);
+        helper(root2,l);
+        if(ll.size()!=l.size()){
             return false;
-         }
-         int length=l1.size();
-         for(int i=0;i<length;i++){
-            if(l1.get(i).val!=l2.get(i).val){
+        }
+        for(int i=0;i<ll.size();i++){
+            System.out.println(l.get(i)+","+ll.get(i));
+            if(ll.get(i).intValue()!=l.get(i).intValue()){  
                 return false;
             }
-         }
-         return true;
+        }
+        return true;
     }
-    public void helper(List<TreeNode>ll,TreeNode root){
+    public void helper(TreeNode root,List<Integer>ll){
         if(root==null){
             return;
         }
-        if(root.left ==null && root.right ==null){
-            ll.add(root);
+        if(root.left==null && root.right==null){
+            ll.add(root.val);
             return;
         }
-        helper(ll,root.left);
-        helper(ll,root.right);
+        helper(root.left,ll);
+        helper(root.right,ll);
     }
 }
