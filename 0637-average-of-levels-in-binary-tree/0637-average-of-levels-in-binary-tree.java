@@ -15,35 +15,36 @@
  */
 class Solution {
     public List<Double> averageOfLevels(TreeNode root) {
-        List<Double>ans=new ArrayList<>();
-        if(root==null){
-            return ans;
-        }
-        List<List<Integer>>ll=new ArrayList<>();
+         List<List<Integer>>op=new ArrayList<>();
+       
         Queue<TreeNode>qq=new LinkedList<>();
         qq.add(root);
         while(!qq.isEmpty()){
             int size=qq.size();
-            List<Integer>a=new ArrayList<>();
+            List<Integer>ll=new ArrayList<>();
             for(int i=0;i<size;i++){
-                TreeNode curr=qq.poll();
-                a.add(curr.val);
-                if(curr.left!=null){
+                  TreeNode curr=qq.poll();
+                  ll.add(curr.val);
+                  if(curr.left!=null){
                     qq.add(curr.left);
-                }
-                if(curr.right!=null){
+                  }
+                  if(curr.right!=null){
                     qq.add(curr.right);
-                }
+                  }
             }
-            ll.add(new ArrayList<>(a));
+            op.add(ll);
         }
-        for(int i=0;i<ll.size();i++){
-            List<Integer>l=ll.get(i);
-            Double sum=0.0;
-            for(int j=0;j<l.size();j++){
-                sum+=l.get(j);
+        List<Double>ans=new ArrayList<>();
+         if(root==null){
+            return ans;
+        }
+        for(int i=0;i<op.size();i++){
+            double sum=0;
+            for(Integer it:op.get(i)){
+              sum+=it;
             }
-            ans.add(sum/l.size());
+            sum=sum/op.get(i).size();
+            ans.add(sum);
         }
         return ans;
     }
