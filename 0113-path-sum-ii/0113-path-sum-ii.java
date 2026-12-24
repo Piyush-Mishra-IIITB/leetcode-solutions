@@ -14,29 +14,27 @@
  * }
  */
 class Solution {
-    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-        List<List<Integer>> ans=new ArrayList<>();
+    public List<List<Integer>> pathSum(TreeNode root, int targ) {
+        List<List<Integer>>op=new ArrayList<>();
         List<Integer>ll=new ArrayList<>();
-        helper(targetSum,root,ll,ans,0);
-        return ans;
+        helper(root,targ,0,ll,op);
+        return op;
     }
-    public void helper(int target,TreeNode root,List<Integer>var,List<List<Integer>>ans,int sum){
+    public void helper(TreeNode root,int targ,int sum,List<Integer>ll,List<List<Integer>>op){
         if(root==null){
             return;
         }
-        
         if(root.left==null && root.right==null){
-           
-            if(root.val+sum==target){
-                var.add(root.val);
-                ans.add(new ArrayList<>(var));
-                var.remove(var.size()-1);
-                return;
-            }
+             if(root.val+sum==targ){
+                ll.add(root.val);
+                op.add(new ArrayList<>(ll));
+                ll.remove(ll.size()-1);
+             }
+            return;
         }
-        var.add(root.val);
-        helper(target,root.left,var,ans,sum+root.val);
-        helper(target,root.right,var,ans,sum+root.val);
-        var.remove(var.size()-1);
+        ll.add(root.val);
+        helper(root.left,targ,sum+root.val,ll,op);
+        helper(root.right,targ,sum+root.val,ll,op);
+        ll.remove(ll.size()-1);
     }
 }
