@@ -14,23 +14,21 @@
  * }
  */
 class Solution {
-    public boolean hasPathSum(TreeNode root, int targetSum) {
-        if(root==null){
-            return false;
-        }
-        return helper(root,0,targetSum);
+    public boolean hasPathSum(TreeNode root, int targ) {
+        return helper(root,targ,0);
     }
-    public boolean helper(TreeNode root,int currSum,int target){
+    public boolean helper(TreeNode root,int targ,int curr){
         if(root==null){
             return false;
         }
         if(root.left==null && root.right==null){
-            int newSum=currSum+root.val;
-             return newSum==target;
+            if(curr+root.val==targ){
+                return true;
+            }
+            return false;
         }
-        int newSum=currSum+root.val;
-        boolean l=helper(root.left,newSum,target);
-        boolean r=helper(root.right,newSum,target);
-        return l||r;
+        boolean a=helper(root.left,targ,curr+root.val);
+        boolean b=helper(root.right,targ,curr+root.val);
+        return a||b;
     }
 }
