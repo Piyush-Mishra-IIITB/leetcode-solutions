@@ -23,9 +23,13 @@ class Solution {
         if(root==null){
             return 0;
         }
-        int left=Math.max(0,helper(root.left));
-        int right=Math.max(0,helper(root.right));
-        ans=Math.max(ans,left+right+root.val);
-        return Math.max(left,right)+root.val;
+        int lh=helper(root.left);
+        int rh=helper(root.right);
+        int a=root.val;
+        int b=a+lh+rh;
+        int c=a+lh;
+        int d=a+rh;
+        ans=Math.max(ans,Math.max(a,Math.max(b,Math.max(c,d))));
+        return Math.max(a,Math.max(c,d));
     }
 }
