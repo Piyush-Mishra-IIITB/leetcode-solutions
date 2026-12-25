@@ -19,27 +19,17 @@ class Node {
 
 class Solution {
     public int maxDepth(Node root) {
+        return helper(root);
+    }
+    public int helper(Node root){
         if(root==null){
             return 0;
         }
-        Queue<Node>qq=new LinkedList<>();
-        qq.add(root);
-        List<List<Integer>>ans=new ArrayList<>();
-        while(!qq.isEmpty()){
-            List<Integer>ll=new ArrayList<>();
-            int size=qq.size();
-            for(int i=0;i<size;i++){
-                Node curr=qq.poll();
-                ll.add(curr.val);
-                if(curr.children.size()!=0){
-                    List<Node>a=curr.children;
-                    for(int j=0;j<a.size();j++){
-                        qq.add(a.get(j));
-                    }
-                }
-            }
-            ans.add(new ArrayList<>( ll));
-        }
-        return ans.size();
+        List<Node>ch=root.children;
+        int curr=0;
+        for(int i=0;i<ch.size();i++){
+           curr=Math.max(curr,helper(ch.get(i)));
+        } 
+        return curr+1;
     }
 }
