@@ -1,60 +1,48 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
+
 class Solution {
     public void recoverTree(TreeNode root) {
-        List<Integer>ll=new ArrayList<>();
-        helper(root,ll);
-        List<Integer>lll=new ArrayList<>();
-        for(int i=0;i<ll.size();i++){
-            lll.add(ll.get(i));
-        }
-        Collections.sort(lll);
-        int first=Integer.MAX_VALUE;
-        int second=Integer.MAX_VALUE;
-        for(int i=0;i<ll.size();i++){
-            // System.out.println(ll.get(i));
-            if(ll.get(i)!=lll.get(i) && first==Integer.MAX_VALUE){
-               first=ll.get(i);
-               second=lll.get(i);
+        List<Integer> ll = new ArrayList<>();
+        inorder(root, ll);
+
+        List<Integer> l = new ArrayList<>(ll);
+        Collections.sort(l);
+
+        int first = -1;
+        int second = -1;
+
+        for(int i = 0; i < ll.size(); i++) {
+            if(!ll.get(i).equals(l.get(i))) {
+                if(first == -1) {
+                    first = ll.get(i);
+                    second = l.get(i);
+                } else {
+                    second = ll.get(i);
+                }
             }
-            
         }
-        System.out.println(first);
-        System.out.println(second);
-        helper2(root,first,second);
+
+        swap(root, first, second);
     }
-    public void helper2(TreeNode root,int f,int s){
-        if(root==null){
-            return;
+
+    public void swap(TreeNode root, int first, int second) {
+        if(root == null) return;
+
+        if(root.val == first) {
+            root.val = second;
         }
-        if(root.val==f){
-            root.val=s;
+        else if(root.val == second) {
+            root.val = first;
         }
-        else if(root.val==s){
-            root.val=f;
-        }
-        helper2(root.left,f,s);
-        helper2(root.right,f,s);
+
+        swap(root.left, first, second);
+        swap(root.right, first, second);
     }
-    public void helper(TreeNode root,List<Integer>ll){
-        if(root==null){
-            return;
-        }
-        helper(root.left,ll);
+
+    public void inorder(TreeNode root, List<Integer> ll) {
+        if(root == null) return;
+
+        inorder(root.left, ll);
         ll.add(root.val);
-        helper(root.right,ll);
+        inorder(root.right, ll);
     }
 }
