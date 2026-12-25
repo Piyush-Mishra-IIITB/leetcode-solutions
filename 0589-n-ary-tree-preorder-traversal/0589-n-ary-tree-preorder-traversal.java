@@ -19,18 +19,18 @@ class Node {
 
 class Solution {
     public List<Integer> preorder(Node root) {
-        List<Integer>ll=new ArrayList<>();
-        helper(ll,root);
+       List<Integer>ll=new ArrayList<>();
+        helper(root,ll);
         return ll;
     }
-    public void helper(List<Integer>ll,Node root){
+    public void helper(Node root,List<Integer>ll){
         if(root==null){
             return;
         }
+        List<Node>ch=root.children;
         ll.add(root.val);
-        List<Node>child=root.children;
-        for(int i=0;i<child.size();i++){
-            helper(ll,child.get(i));
-        }
+        for(int i=0;i<ch.size();i++){
+            helper(ch.get(i),ll);
+        } 
     }
 }
