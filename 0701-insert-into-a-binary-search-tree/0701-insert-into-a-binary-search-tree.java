@@ -15,26 +15,28 @@
  */
 class Solution {
     public TreeNode insertIntoBST(TreeNode root, int val) {
-        TreeNode new_node = new TreeNode(val);
-        if(root == null) return new_node;
-        return helper(root,new_node);
-
-    }
-    public TreeNode helper(TreeNode root,TreeNode newNode){
-        if(root.val>newNode.val && root.left==null){
-            root.left=newNode;
-            return root;
+        if(root==null){
+            TreeNode vl=new TreeNode(val);
+            return vl;
         }
-        else if(root.val<newNode.val && root.right==null){
-            root.right=newNode;
-            return root;
-        }
-        if(root.val>newNode.val){
-            root.left=helper(root.left,newNode);
-        }
-        else{
-            root.right=helper(root.right,newNode);
-        }
+        helper(root,val);
         return root;
+    }
+    public void helper(TreeNode root,int val){
+        if(root==null){
+            return;
+        }
+        TreeNode vl=new TreeNode(val);
+        if(root.left==null && root.val>val){
+            root.left=vl;
+        }
+        if( root.right==null && root.val<val){
+            root.right=vl;
+        }
+        if(root.val>val){
+            helper(root.left,val);
+        }else{
+            helper(root.right,val);
+        }
     }
 }
