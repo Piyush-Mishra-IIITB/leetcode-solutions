@@ -16,33 +16,25 @@
 class Solution {
     public TreeNode balanceBST(TreeNode root) {
         List<Integer>ll=new ArrayList<>();
-        inorder(root,ll);
-        return build(ll);
+        helper(root,ll);
+        return helper2(ll,0,ll.size()-1);
     }
-    public TreeNode build(List<Integer>ll){
-        if(ll.size()==0){
-            return null;
-        }
-        int mid=ll.size()/2;
-        TreeNode root=new TreeNode(ll.get(mid));
-        List<Integer>l=new ArrayList<>();
-        for(int i=0;i<mid;i++){
-            l.add(ll.get(i));
-        }
-        root.left=build(l);
-        List<Integer>r=new ArrayList<>();
-        for(int i=mid+1;i<ll.size();i++){
-            r.add(ll.get(i));
-        }
-        root.right=build(r);
-        return root;
-    }
-    public void inorder(TreeNode root,List<Integer>ll){
+    public void helper(TreeNode root,List<Integer>ll){
         if(root==null){
             return;
         }
-        inorder(root.left,ll);
+        helper(root.left,ll);
         ll.add(root.val);
-        inorder(root.right,ll);
+        helper(root.right,ll);
+    }
+    public TreeNode helper2(List<Integer>ll,int st,int end){
+        if(st>end){
+            return null;
+        }
+        int mid=st+(end-st)/2;
+        TreeNode root=new TreeNode(ll.get(mid));
+        root.left=helper2(ll,st,mid-1);
+        root.right=helper2(ll,mid+1,end);
+        return root;
     }
 }
