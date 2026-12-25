@@ -27,12 +27,9 @@ class Solution {
         if(root==null){
             return;
         }
-        int size=root.children.size();
-        int i=0;
-        while(size>0){
-            helper(root.children.get(i),ll);
-            size--;
-            i++;
+        List<Node>ch=root.children;
+        for(int i=0;i<ch.size();i++){
+            helper(ch.get(i),ll);
         }
         ll.add(root.val);
     }
