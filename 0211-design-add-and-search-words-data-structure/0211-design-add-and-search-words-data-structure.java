@@ -1,71 +1,67 @@
-class WordDictionary {
-    public class Node {
-        Node links[]=new Node[26];
-        boolean flag=false;
-        boolean containsKey(char curr){
-            return links[curr-'a']!=null;
-        }
-        void put(char curr,Node node){
-            links[curr-'a']=node;
-        }
-        Node get(char curr){
-            return links[curr-'a'];
-        }
-        void setEnd(){
-            flag=true;
-        }
-        boolean isEnd(){
-            return flag;
-        }
+public class Node{
+    Node arr[]=new Node[26];
+    Boolean flag=false;
+    Boolean contains(char curr){
+        return arr[curr-'a']!=null;
     }
-    public Node root;
+    Node get(char curr){
+        return arr[curr-'a'];
+    }
+    void put(char curr){
+        arr[curr-'a']=new Node();
+    }
+}
+class WordDictionary {
+    Node root;
     public WordDictionary() {
         root=new Node();
     }
     
     public void addWord(String word) {
-        Node node =root;
+        Node temp=root;
         for(int i=0;i<word.length();i++){
             char curr=word.charAt(i);
-            if(!node.containsKey(curr)){
-                node.put(curr,new Node());
+            if(temp.contains(curr)){
+                temp=temp.get(curr);
+            }else{
+                temp.put(curr);
+                temp=temp.get(curr);
             }
-            node=node.get(curr);
         }
-        node.setEnd();
-
+        temp.flag=true;
     }
+    
     public boolean search(String word) {
-        Node node=root;
-        return helper(word,node,0);
+        Node temp=root;
+        return helper(word,temp,0);
     }
-    public boolean helper(String word,Node node,int ind){
-        if(ind==word.length()){
-            return node.isEnd();
+    public boolean helper(String s,Node temp,int ind){
+        if(ind==s.length()){
+            return temp.flag;
         }
-        char curr=word.charAt(ind);
-        if(curr!='.'){
-            if(!node.containsKey(curr)){
+        char curr=s.charAt(ind);
+        boolean ans=false;
+        if(curr=='.'){
+            for(int i=0;i<26;i++){
+                char c=(char)('a'+i);
+                if(temp.contains(c)){
+                    Node next=temp.get(c);
+                    boolean val=helper(s,next,ind+1);
+                    ans=ans || val;
+                }
+            }
+            return ans;
+
+        }else{
+            if(temp.contains(curr)){
+                Node next=temp.get(curr);
+                return helper(s,next,ind+1);
+            }else{
                 return false;
             }
-            else{
-                if(helper(word,node.get(curr),ind+1)){
-                    return true;
-                }
-            }
-        }else{
-            for(int i=0;i<26;i++){
-                Node newNode=node.get((char)(i+'a'));
-                if(newNode!=null){
-                    if(helper(word,newNode,ind+1)){
-                        return true;
-                    }
-                }
-            }
         }
-     return false;
-
     }
+
 }
 
 /**
