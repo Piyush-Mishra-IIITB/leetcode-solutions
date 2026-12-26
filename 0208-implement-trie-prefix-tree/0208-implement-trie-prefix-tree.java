@@ -1,70 +1,61 @@
-class Trie {
-    public class Node{
-        Node links[]=new Node[26];
-        boolean flag=false;
-
-      void put(char curr,Node node){
-        links[curr-'a']=node;
-      }
-
-      boolean containsKey(char curr){
-        return links[curr-'a']!=null;
-      }
-      
-      Node get(char curr){
-        return links[curr-'a'];
-      }
-
-      void setEnd(){
-        flag=true;
-      }
-      
-      boolean isEnd(){
-        return  flag;
-      }
-
+public class Node{
+    Node  arr[]=new Node[26];
+    boolean flag=false;
+    Node next(char curr){
+        return arr[curr-'a'];
     }
+    Boolean contains(char curr){
+        return arr[curr-'a']!=null;
+    }
+    void put(char curr){
+        arr[curr-'a']=new Node();
+    }
+}
 
-    public Node root;
+class Trie {
+    Node root;
     public Trie() {
         root=new Node();
     }
     
     public void insert(String word) {
-        Node node=root;
+        Node temp=root;
         for(int i=0;i<word.length();i++){
             char curr=word.charAt(i);
-            if(!node.containsKey(curr)){
-                node.put(curr,new Node());
+            if(temp.contains(curr)){
+                temp=temp.next(curr);
+            }else{
+                temp.put(curr);
+                temp=temp.next(curr);
             }
-            node=node.get(curr);
         }
-        node.setEnd();
+        temp.flag=true;
     }
     
     public boolean search(String word) {
-        Node node=root;
+        Node temp=root;
         for(int i=0;i<word.length();i++){
-             char curr= word.charAt(i);
-             if(!node.containsKey(curr)){
-             return false;
+             char curr=word.charAt(i);
+             if(temp.contains(curr)==false){
+                return false;
+             }else{
+                temp=temp.next(curr);
              }
-             node=node.get(curr);
-       }
-       return node.isEnd();
         }
-    
+        return temp.flag;
+    }
     
     public boolean startsWith(String word) {
-        Node node=root;
+        Node temp=root;
         for(int i=0;i<word.length();i++){
-             char curr= word.charAt(i);
-             if(!node.containsKey(curr)){
-             return false;
+             char curr=word.charAt(i);
+             if(temp.contains(curr)==false){
+                return false;
+             }else{
+                temp=temp.next(curr);
              }
-             node=node.get(curr);
-       }
-       return true;
+        }
+        return temp!=null;
     }
 }
 
