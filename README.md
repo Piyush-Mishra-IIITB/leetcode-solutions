@@ -857,6 +857,7 @@
 | [0852-peak-index-in-a-mountain-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0852-peak-index-in-a-mountain-array) |
 | [0853-car-fleet](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0853-car-fleet) |
 | [0864-shortest-path-to-get-all-keys](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0864-shortest-path-to-get-all-keys) |
+| [0870-advantage-shuffle](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0870-advantage-shuffle) |
 | [0875-koko-eating-bananas](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0875-koko-eating-bananas) |
 | [0877-stone-game](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0877-stone-game) |
 | [0879-profitable-schemes](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0879-profitable-schemes) |
@@ -1342,6 +1343,7 @@
 | [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0846-hand-of-straights](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0846-hand-of-straights) |
 | [0853-car-fleet](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0853-car-fleet) |
+| [0870-advantage-shuffle](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0870-advantage-shuffle) |
 | [0881-boats-to-save-people](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0881-boats-to-save-people) |
 | [0905-sort-array-by-parity](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0905-sort-array-by-parity) |
 | [0912-sort-an-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0912-sort-an-array) |
@@ -1777,6 +1779,7 @@
 | [0821-shortest-distance-to-a-character](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0821-shortest-distance-to-a-character) |
 | [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0845-longest-mountain-in-array](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0845-longest-mountain-in-array) |
+| [0870-advantage-shuffle](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0870-advantage-shuffle) |
 | [0876-middle-of-the-linked-list](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0876-middle-of-the-linked-list) |
 | [0881-boats-to-save-people](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0881-boats-to-save-people) |
 | [0905-sort-array-by-parity](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0905-sort-array-by-parity) |
@@ -2166,6 +2169,7 @@
 | [0769-max-chunks-to-make-sorted](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0769-max-chunks-to-make-sorted) |
 | [0826-most-profit-assigning-work](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0826-most-profit-assigning-work) |
 | [0846-hand-of-straights](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0846-hand-of-straights) |
+| [0870-advantage-shuffle](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0870-advantage-shuffle) |
 | [0881-boats-to-save-people](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0881-boats-to-save-people) |
 | [0921-minimum-add-to-make-parentheses-valid](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0921-minimum-add-to-make-parentheses-valid) |
 | [0948-bag-of-tokens](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0948-bag-of-tokens) |
