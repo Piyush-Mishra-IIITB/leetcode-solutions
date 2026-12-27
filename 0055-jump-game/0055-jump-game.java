@@ -1,14 +1,16 @@
 class Solution {
     public boolean canJump(int[] arr) {
-        int toReach=arr.length-1;
-        int curr=0;
+        if(arr.length==1){
+            return true;
+        }
+        int start=0;
         for(int i=0;i<arr.length;i++){
-            curr=Math.max(arr[i]+i,curr);
-            if(curr==i && i!=arr.length-1){
+            int curr=arr[i]+i;
+            start=Math.max(start,curr);
+            if(start<=i && i<arr.length-1){
                 return false;
             }
         }
-        return true;
-
+        return start>=arr.length-1;
     }
 }
