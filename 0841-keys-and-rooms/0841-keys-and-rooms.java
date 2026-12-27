@@ -1,26 +1,21 @@
 class Solution {
-    public class pair{
-        int room;
-        List<Integer>key;
-        public pair(int room,List<Integer>key){
-            this.room=room;
-            this.key=key;
-        }
-    }
     public boolean canVisitAllRooms(List<List<Integer>> rooms) {
         boolean vis[]=new boolean[rooms.size()];
         vis[0]=true;
-        Queue<pair>qq=new LinkedList<>();
-        qq.add(new pair(0,rooms.get(0)));
+        Queue<Integer>qq=new LinkedList<>();
+        for(int i=0;i<rooms.get(0).size();i++){
+            int curr=rooms.get(0).get(i);
+            vis[curr]=true;
+            qq.add(curr);
+        }
         while(!qq.isEmpty()){
-            pair p=qq.poll();
-            List<Integer>ll=p.key;
-            for(int i=0;i<ll.size();i++){
-                if(vis[ll.get(i)]==false){
-                    qq.add(new pair(ll.get(i),rooms.get(ll.get(i))));
-                    vis[ll.get(i)]=true;
-                }
-            }
+              int curr=qq.poll();
+              for(Integer c:rooms.get(curr)){
+                      if(vis[c]==false){
+                         qq.add(c);
+                         vis[c]=true;
+                   }
+              }
         }
         for(int i=0;i<vis.length;i++){
             if(vis[i]==false){
