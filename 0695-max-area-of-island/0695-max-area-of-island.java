@@ -1,25 +1,28 @@
 class Solution {
-    int ans=0;
+    int count;
     public int maxAreaOfIsland(int[][] grid) {
-        int n=grid.length;
-        int m=grid[0].length;
-        boolean vis[][]=new boolean[n][m];
-        int p=0;
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
+        int op=0;
+        boolean vis[][]=new boolean[grid.length][grid[0].length];
+        for(int i=0;i<grid.length;i++){
+            for(int j=0;j<grid[0].length;j++){
                 if(vis[i][j]==false && grid[i][j]==1){
-                    ans = Math.max(ans, dfs(i, j, vis, grid, n, m));
+                    count=0;
+                    helper(vis,grid,i,j);
+                    op=Math.max(op,count);
                 }
             }
         }
-        return ans;
+        return op;
     }
-    public int dfs(int i,int j,boolean vis[][],int grid[][],int n,int m){
-        if(i>=n || i<0 || j<0 || j>=m || grid[i][j]==0|| vis[i][j]==true){
-            return 0;
+    public void helper(boolean vis[][],int grid[][],int i,int j){
+        if(i<0 || i>=vis.length || j<0 || j>=vis[0].length || grid[i][j]==0 || vis[i][j]){
+            return;
         }
-        vis[i][j]=true;  
-        return 1+dfs(i+1,j,vis,grid,n,m)+dfs(i-1,j,vis,grid,n,m)+dfs(i,j+1,vis,grid,n,m)+dfs(i,j-1,vis,grid,n,m);
-        
+        count++;
+        vis[i][j]=true;
+         helper(vis,grid,i,j+1);
+         helper(vis,grid,i,j-1);
+         helper(vis,grid,i+1,j);
+         helper(vis,grid,i-1,j);
     }
 }
