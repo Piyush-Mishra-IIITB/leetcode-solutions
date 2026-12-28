@@ -1,59 +1,52 @@
+
 class Solution {
+    public class pair {
+        StringBuilder curr;
+        int moves;
+
+        public pair(StringBuilder curr, int moves) {
+            this.curr = curr;
+            this.moves = moves;
+        }
+    }
+
     public int openLock(String[] deadends, String target) {
-
-        HashSet<String> dead = new HashSet<>();
-
+        HashSet<String> hs = new HashSet<>();
         for (String s : deadends) {
-            dead.add(s);
+            hs.add(s);
         }
-        if (dead.contains("0000")) {
-            return -1;
-        }
-
-        Queue<String> q = new LinkedList<>();
+        if (hs.contains("0000")) return -1;
+        Queue<pair> qq = new LinkedList<>();
         HashSet<String> vis = new HashSet<>();
-
-        q.offer("0000");
+        qq.add(new pair(new StringBuilder("0000"), 0));
         vis.add("0000");
-
-        int steps = 0;
-
-        while (!q.isEmpty()) {
-
-            int size = q.size();
-
-            for (int i = 0; i < size; i++) {
-
-                String curr = q.poll();
-
-                if (curr.equals(target)) {
-                    return steps;
+        while (!qq.isEmpty()) {
+            pair cur = qq.poll();
+            String s = cur.curr.toString();
+            if (s.equals(target)) {
+                return cur.moves;
+            }
+            for (int i = 0; i < 4; i++) {
+                char ch = s.charAt(i);
+                char next = (ch == '9') ? '0' : (char)(ch + 1);
+                StringBuilder sb1 = new StringBuilder(s);
+                sb1.setCharAt(i, next);
+                String str1 = sb1.toString();
+                if (!hs.contains(str1) && !vis.contains(str1)) {
+                    vis.add(str1);
+                    qq.add(new pair(sb1, cur.moves + 1));
                 }
-                for (String next : neighbors(curr)) {
-                    if (!dead.contains(next) &&
-                        !vis.contains(next)) {
-                        vis.add(next);
-                        q.offer(next);
-                    }
+                char prev = (ch == '0') ? '9' : (char)(ch - 1);
+                StringBuilder sb2 = new StringBuilder(s);
+                sb2.setCharAt(i, prev);
+                String str2 = sb2.toString();
+                if (!hs.contains(str2) && !vis.contains(str2)) {
+                    vis.add(str2);
+                    qq.add(new pair(sb2, cur.moves + 1));
                 }
             }
-            steps++;
         }
+
         return -1;
-    }
-    private List<String> neighbors(String s) {
-        List<String> res = new ArrayList<>();
-        char[] arr = s.toCharArray();
-        for (int i = 0; i < 4; i++) {
-            char original = arr[i];
-            arr[i] = (char) ((original - '0' + 1) % 10 + '0');
-            res.add(new String(arr));
-            arr[i] = (char) ((original - '0' + 9) % 10 + '0');
-            res.add(new String(arr));
-
-            arr[i] = original;
-        }
-
-        return res;
     }
 }
