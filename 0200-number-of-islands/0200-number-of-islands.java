@@ -1,33 +1,25 @@
-
 class Solution {
     public int numIslands(char[][] grid) {
         boolean vis[][]=new boolean[grid.length][grid[0].length];
-        int c=0;
+        int count=0;
         for(int i=0;i<grid.length;i++){
             for(int j=0;j<grid[0].length;j++){
                 if(vis[i][j]==false && grid[i][j]=='1'){
-                    dfs(i,j,vis,grid,grid.length,grid[0].length);
-                    c++;
+                    count++;
+                    helper(vis,grid,i,j);
                 }
             }
         }
-        return c;
-       
+        return count;
     }
-    public void dfs(int i,int j,boolean vis[][],char grid[][],int n,int m){
-        
-        if(i < 0 || i >= grid.length ||
-           j < 0 || j >= grid[0].length ||
-           vis[i][j] ||
-           grid[i][j] == '0') {
+    public void helper(boolean vis[][],char grid[][],int i,int j){
+        if(i<0|| i>=vis.length || j<0 ||j>=vis[0].length || vis[i][j] || grid[i][j]=='0'){
             return;
         }
         vis[i][j]=true;
-        
-        dfs(i+1,j,vis,grid,n,m);
-        dfs(i-1,j,vis,grid,n,m);
-        dfs(i,j+1,vis,grid,n,m);
-        dfs(i,j-1,vis,grid,n,m);
-        
+        helper(vis,grid,i+1,j);
+        helper(vis,grid,i-1,j);
+        helper(vis,grid,i,j+1);
+        helper(vis,grid,i,j-1);
     }
 }
