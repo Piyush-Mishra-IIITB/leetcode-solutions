@@ -1,66 +1,43 @@
 class Solution {
     public class pair{
         String s;
-        int val;
-        public pair(String s,int val){
+        int moves;
+        public pair(String s,int moves){
             this.s=s;
-            this.val=val;
+            this.moves=moves;
         }
     }
-    public int ladderLength(String beginWord, String endWord, List<String> ll) {
-        HashSet<String>hs=new HashSet<>();
-        HashMap<String,Boolean>hm=new HashMap<>();
-        for(int i=0;i<ll.size();i++){
-            hs.add(ll.get(i));
-            hm.put(ll.get(i),false);
-        }
-        hm.put(beginWord,true);
-        if(hs.contains(endWord)==false){
-            return 0;
-        }
+    public int ladderLength(String beginWord, String endWord, List<String> wordList) {
         Queue<pair>qq=new LinkedList<>();
         qq.add(new pair(beginWord,1));
+        HashSet<String>hs=new HashSet<>();
+        hs.add(beginWord);
         while(!qq.isEmpty()){
             pair p=qq.poll();
             String curr=p.s;
-            int steps=p.val;
+            int mo=p.moves;
             if(curr.equals(endWord)){
-                return steps;
+                return mo;
             }
-            for(int i=0;i<ll.size();i++){
-                if(helper2(curr,ll.get(i)) && hm.get(ll.get(i))==false){
-                    qq.add(new pair(ll.get(i),steps+1));
-                    hm.put(ll.get(i),true);
-                }
+            
+            
+            for(int i=0;i<wordList.size();i++){
+               int count=0;
+               String re=wordList.get(i);
+               if(hs.contains(re)){
+                continue;
+               }
+               for(int j=0;j<Math.min(curr.length(),re.length());j++){
+                   if(re.charAt(j)!=curr.charAt(j)){
+                      count++;
+                   }
+               }
+               if(count==1){
+                qq.add(new pair(re,mo+1));
+                hs.add(re);
+               }
             }
         }
         return 0;
     }
-           public boolean helper2(String a,String b){
-           
-           int i=0;
-           int j=0;
-           while(i<a.length() && i<b.length()){
-              char c=a.charAt(i);
-              char d=b.charAt(i);
-              if(c!=d){
-                 j++;
-              }
-              i++;
-           }
-           while(i<a.length()){
-             j++;
-             i++;
-           }
-           while(i<b.length()){
-            j++;
-            i++;
-           }
-           if(j==1){
-            return true;
-           }
-           else{
-            return false;
-           }
-           }
 }
