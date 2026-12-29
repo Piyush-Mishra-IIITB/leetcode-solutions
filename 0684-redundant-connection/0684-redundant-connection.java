@@ -1,52 +1,51 @@
-public class DisjointSet{
-    List<Integer>rank=new ArrayList<>();
-    List<Integer>parent=new ArrayList<>();
-    public DisjointSet(int n){
-        for(int i=0;i<n;i++){
-            rank.add(0);
-            parent.add(i);
-        }
-    }
-    public int upar(int node){
-        if(node==parent.get(node)){
-            return node;
-        }
-        parent.set(node,upar(parent.get(node)));
-        return parent.get(node);
-    }
-    public void union(int a,int b){
-        int pa=upar(a);
-        int pb=upar(b);
-        if(pa==pb){
-            return;
-        }
-        else if(rank.get(pa)>rank.get(pb)){
-            parent.set(pb,pa);
-        }
-        else if(rank.get(pa)<rank.get(pb)){
-            parent.set(pa,pb);
-        }else if(rank.get(pa)==rank.get(pb)){
-            parent.set(pa,pb);
-            rank.set(pb,rank.get(pb)+1);
-        }
-    }
-}
 class Solution {
-    public int[] findRedundantConnection(int[][] edges) {
-        int ans[]=new int[2];
-        int n=edges.length;
-        DisjointSet ds=new DisjointSet(n);
-        for(int i=0;i<edges.length;i++){
-            int a[]=edges[i];
-            int u=a[0]-1;
-            int v=a[1]-1;
-            if(ds.upar(u)!=ds.upar(v)){
-                ds.union(u,v);
-            }else{
-                ans[0]=u+1;
-                ans[1]=v+1;
+    public class dsu{
+            List<Integer>rank;
+            List<Integer>par;
+        public dsu(int n){
+            rank=new ArrayList<>();
+            par=new ArrayList<>();
+            for(int i=0;i<n;i++){
+                rank.add(0);
+                par.add(i);
             }
         }
-        return ans; 
+        int parn(int n){
+            if(n!=par.get(n)){
+                par.set(n,parn(par.get(n)));
+            }
+            return par.get(n);
+        }
+        void merge(int a,int b){
+            int pa=parn(a);
+            int pb=parn(b);
+            if(pa!=pb){
+                if(rank.get(pa)>rank.get(pb)){
+                    par.set(pb,pa);
+                }else if(rank.get(pa)<rank.get(pb)){
+                    par.set(pa,pb);
+                }else{
+                    int an=rank.get(pa);
+                    par.set(pb,pa);
+                    rank.set(pa,an+1);
+                }
+            }
+        }
+    }
+    public int[] findRedundantConnection(int[][] edges) {
+           dsu ds=new dsu(edges.length+1);
+           int op[]=new int[2];
+           for(int i=0;i<edges.length;i++){
+            int a[]=edges[i];
+            int u=a[0];
+            int v=a[1];
+            if(ds.parn(u)!=ds.parn(v)){
+                ds.merge(u,v);
+            }else{
+                op[0]=u;
+                op[1]=v;
+            }
+           }
+           return op;
     }
 }
