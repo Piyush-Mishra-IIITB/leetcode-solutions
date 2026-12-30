@@ -1,44 +1,80 @@
 
 class Solution {
-    public class pair{
-        int val;
+    public class pair {
         int dist;
-        public pair(int val,int dist){
-            this.val=val;
-            this.dist=dist;
+        int val;
+
+        public pair(int dist, int val) {
+            this.dist = dist;
+            this.val = val;
         }
     }
-    public int networkDelayTime(int[][] times, int n, int k) {
-    PriorityQueue<pair>pq=new PriorityQueue<>((a,b)->(a.dist-b.dist));
-    pq.add(new pair(k,0));
-    int dis[]=new int[n+1];
-    for(int i=0;i<n+1;i++){
-        dis[i]=Integer.MAX_VALUE;
-    }
-    dis[0]=0;
-    dis[k]=0;
-    while(!pq.isEmpty()){
-        pair p=pq.poll();
-        int val=p.val;
-        int dist=p.dist;
-        if(dis[val]>dist){
-            continue;
+
+    public class pairs {
+        int curr;
+        int dist;
+
+        public pairs(int curr, int dist) {
+            this.curr = curr;
+            this.dist = dist;
         }
-        for(int i=0;i<times.length;i++){
-            if(times[i][0]==val){
-                int next=times[i][1];
-                int d=times[i][2];
-                if(dis[next]>dist+d){
-                    dis[next]=dist+d;
-                    pq.add(new pair(next,dist+d));
+    }
+
+    public int networkDelayTime(int[][] arr, int n, int k) {
+
+        int dist[] = new int[n];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+
+        List<List<pair>> adj = new ArrayList<>();
+
+        for(int i = 0; i < n; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        for(int i = 0; i < arr.length; i++) {
+            int a[] = arr[i];
+            adj.get(a[0]-1).add(new pair(a[1]-1, a[2]));
+        }
+
+        dist[k-1] = 0;
+
+        PriorityQueue<pairs> pq =
+            new PriorityQueue<>((a,b) -> a.dist-b.dist);
+
+        pq.add(new pairs(k-1, 0));
+
+        while(!pq.isEmpty()) {
+
+            pairs p = pq.poll();
+
+            int node = p.curr;
+            int val = p.dist;
+
+            if(val > dist[node]) continue;
+
+            for(pair it : adj.get(node)) {
+
+                int a = it.dist;
+                int b = it.val;
+
+                if(dist[a] > val+b) {
+                    dist[a] = val+b;
+                    pq.add(new pairs(a, val+b));
                 }
             }
         }
 
+        int op = 0;
+
+        for(int i = 0; i < dist.length; i++) {
+
+            if(dist[i] == Integer.MAX_VALUE) {
+                return -1;
+            }
+
+            op = Math.max(op, dist[i]);
+        }
+
+        return op;
     }
-    int ans=-1;
-    for(int i=0;i<n+1;i++){
-     ans=Math.max(ans,dis[i]);
-    }
-        return ans==Integer.MAX_VALUE ? -1:ans;
-}}
+}
