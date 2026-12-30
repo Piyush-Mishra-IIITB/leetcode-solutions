@@ -1,77 +1,86 @@
 class Solution {
-
-    class Pair{
+    public class pair {
         int node;
-        int cost;
-        int stops;
+        int val;
+        int k;
 
-        Pair(int node,int cost,int stops){
-            this.node=node;
-            this.cost=cost;
-            this.stops=stops;
+        public pair(int node, int val, int k) {
+            this.node = node;
+            this.val = val;
+            this.k = k;
         }
     }
 
-    public int findCheapestPrice(int n, int[][] flights,
-                                 int src, int dst, int k) {
+    public class pr {
+        int ab;
+        int bc;
 
-        int[][] dist = new int[n][k + 2];
+        public pr(int ab, int bc) {
+            this.ab = ab;
+            this.bc = bc;
+        }
+    }
 
-        for(int i=0;i<n;i++){
+    public int findCheapestPrice(int n, int[][] arr, int src, int dst, int k) {
+
+        int dist[][] = new int[n][k + 2];
+
+        for (int i = 0; i < n; i++) {
             Arrays.fill(dist[i], Integer.MAX_VALUE);
         }
 
-        PriorityQueue<Pair> pq =
-            new PriorityQueue<>((a,b)->a.cost-b.cost);
+        List<List<pr>> adj = new ArrayList<>();
 
-        pq.add(new Pair(src,0,0));
-        dist[src][0]=0;
+        for (int i = 0; i < n; i++) {
+            adj.add(new ArrayList<>());
+        }
 
-        while(!pq.isEmpty()){
+        for (int i = 0; i < arr.length; i++) {
+            int a[] = arr[i];
+            adj.get(a[0]).add(new pr(a[1], a[2]));
+        }
 
-            Pair curr=pq.poll();
+        PriorityQueue<pair> pq =
+            new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val));
 
-            int node=curr.node;
-            int cost=curr.cost;
-            int stops=curr.stops;
+        pq.add(new pair(src, 0, 0));
+        dist[src][0] = 0;
 
-            if(node==dst){
-                return cost;
-            }
+        int op = Integer.MAX_VALUE;
 
-            if(stops==k+1){
+        while (!pq.isEmpty()) {
+
+            pair p = pq.poll();
+
+            int no = p.node;
+            int vl = p.val;
+            int st = p.k;
+
+            if (no == dst) {
+                op = Math.min(op, vl);
                 continue;
             }
 
-            if(cost>dist[node][stops]){
+            if (st == k + 1) {
                 continue;
             }
 
-            for(int[] flight:flights){
+            if (vl > dist[no][st]) continue;
 
-                if(flight[0]==node){
+            for (pr curr : adj.get(no)) {
 
-                    int next=flight[1];
-                    int wt=flight[2];
+                int ab = curr.ab;
+                int bc = curr.bc;
 
-                    int newCost=cost+wt;
+                if (dist[ab][st + 1] > bc + vl) {
 
-                    if(newCost<dist[next][stops+1]){
+                    dist[ab][st + 1] = bc + vl;
 
-                        dist[next][stops+1]=newCost;
-
-                        pq.add(
-                            new Pair(
-                                next,
-                                newCost,
-                                stops+1
-                            )
-                        );
-                    }
+                    pq.add(new pair(ab, bc + vl, st + 1));
                 }
             }
         }
 
-        return -1;
+        return op == Integer.MAX_VALUE ? -1 : op;
     }
 }
