@@ -1,74 +1,93 @@
 class Solution {
-    int n, m;
-    Queue<int[]> q = new LinkedList<>();
 
-    public int shortestBridge(int[][] grid) {
-        n = grid.length;
-        m = grid[0].length;
+    public class pair {
+        int val;
+        int ind;
+        int i;
+        int j;
 
-        boolean found = false;
+        public pair(int val,int ind,int i,int j) {
+            this.val=val;
+            this.ind=ind;
+            this.i=i;
+            this.j=j;
+        }
+    }
 
-        // Find and mark the first island
-        for (int i = 0; i < n && !found; i++) {
-            for (int j = 0; j < m; j++) {
-                if (grid[i][j] == 1) {
-                    dfs(i, j, grid);
-                    found = true;
+    Queue<pair> qq = new LinkedList<>();
+
+    public int shortestBridge(int[][] arr) {
+
+        int n=arr.length;
+        int m=arr[0].length;
+
+        boolean found=false;
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(arr[i][j]==1){
+                    change(arr,i,j);
+                    found=true;
                     break;
+                }
+            }
+            if(found) break;
+        }
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(arr[i][j]==2){
+                    qq.add(new pair(0,0,i,j));
                 }
             }
         }
 
-        // Multi-source BFS
-        int level = 0;
-        int[][] dir = {{1,0}, {-1,0}, {0,1}, {0,-1}};
+        int dr[]={1,-1,0,0};
+        int dc[]={0,0,1,-1};
 
-        while (!q.isEmpty()) {
-            int size = q.size();
+        while(!qq.isEmpty()){
 
-            for (int k = 0; k < size; k++) {
-                int[] curr = q.poll();
-                int x = curr[0];
-                int y = curr[1];
+            pair p=qq.poll();
 
-                for (int[] d : dir) {
-                    int nx = x + d[0];
-                    int ny = y + d[1];
+            int r=p.i;
+            int c=p.j;
+            int in=p.ind;
 
-                    if (nx < 0 || nx >= n || ny < 0 || ny >= m) {
-                        continue;
-                    }
+            for(int d=0;d<4;d++){
 
-                    // Reached second island
-                    if (grid[nx][ny] == 1) {
-                        return level;
-                    }
+                int nr=r+dr[d];
+                int nc=c+dc[d];
 
-                    // Expand through water
-                    if (grid[nx][ny] == 0) {
-                        grid[nx][ny] = 2;
-                        q.offer(new int[]{nx, ny});
-                    }
+                if(nr<0 || nr>=n || nc<0 || nc>=m)
+                    continue;
+
+                if(arr[nr][nc]==1){
+                    return in;
+                }
+
+                if(arr[nr][nc]==0){
+                    arr[nr][nc]=2;
+                    qq.add(new pair(0,in+1,nr,nc));
                 }
             }
-
-            level++;
         }
 
         return -1;
     }
 
-    public void dfs(int i, int j, int[][] grid) {
-        if (i < 0 || i >= n || j < 0 || j >= m || grid[i][j] != 1) {
+    public void change(int arr[][],int i,int j){
+
+        if(i<0 || i>=arr.length ||
+           j<0 || j>=arr[0].length ||
+           arr[i][j]!=1){
             return;
         }
 
-        grid[i][j] = 2;
-        q.offer(new int[]{i, j});
+        arr[i][j]=2;
 
-        dfs(i + 1, j, grid);
-        dfs(i - 1, j, grid);
-        dfs(i, j + 1, grid);
-        dfs(i, j - 1, grid);
+        change(arr,i+1,j);
+        change(arr,i-1,j);
+        change(arr,i,j+1);
+        change(arr,i,j-1);
     }
 }
