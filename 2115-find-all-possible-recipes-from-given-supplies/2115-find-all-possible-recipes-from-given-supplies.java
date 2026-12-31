@@ -1,35 +1,51 @@
+
 class Solution {
-    public List<String> findAllRecipes(String[] recipes,
-                                       List<List<String>> ingredients,
-                                       String[] supplies) {
+    public List<String> findAllRecipes(String[] rec, List<List<String>> ingr, String[] supplies) {
 
-        HashMap<String, List<String>> adj = new HashMap<>();
-        HashMap<String, Integer> indegree = new HashMap<>();
-        for (int i = 0; i < recipes.length; i++) {
+        int n = rec.length;
 
-            indegree.put(recipes[i], ingredients.get(i).size());
+        HashMap<String, List<Integer>> adj = new HashMap<>();
 
-            for (String ing : ingredients.get(i)) {
-                adj.putIfAbsent(ing, new ArrayList<>());
-                adj.get(ing).add(recipes[i]);
+        int degree[] = new int[n];
+
+        // Build dependency graph
+        for (int i = 0; i < n; i++) {
+
+            for (String curr : ingr.get(i)) {
+
+                adj.putIfAbsent(curr, new ArrayList<>());
+
+                adj.get(curr).add(i);
+
+                degree[i]++;
             }
         }
-        Queue<String> q = new LinkedList<>();
-        for (String supply : supplies) {
-            q.offer(supply);
+
+        Queue<String> qq = new LinkedList<>();
+
+        for (String s : supplies) {
+            qq.add(s);
         }
 
         List<String> ans = new ArrayList<>();
 
-        while (!q.isEmpty()) {
-            String curr = q.poll();
-            if (!adj.containsKey(curr))
+        while (!qq.isEmpty()) {
+
+            String curr = qq.poll();
+
+            if (!adj.containsKey(curr)) {
                 continue;
-            for (String recipe : adj.get(curr)) {
-                indegree.put(recipe, indegree.get(recipe) - 1);
-                if (indegree.get(recipe) == 0) {
-                    ans.add(recipe);
-                    q.offer(recipe);
+            }
+
+            for (int it : adj.get(curr)) {
+
+                degree[it]--;
+
+                if (degree[it] == 0) {
+
+                    ans.add(rec[it]);
+
+                    qq.add(rec[it]);
                 }
             }
         }
