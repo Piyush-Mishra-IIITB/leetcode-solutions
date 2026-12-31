@@ -1,24 +1,29 @@
 class Solution {
-    public int removeStones(int[][] stones) {
-        int n=stones.length;
-        boolean vis[]=new boolean[n];
-        int group=0;
-        for(int i=0;i<n;i++){
-            if(vis[i]==false){
-                dfs(i,vis,stones);
-                group++;
+    public int removeStones(int[][] arr) {
+        int n = arr.length;
+        boolean vis[] = new boolean[n];
+        int components = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (!vis[i]) {
+                components++;
+                dfs(i, arr, vis);
             }
         }
-        
-        return n-group;
+
+        return n - components;
     }
-    public void dfs(int ind,boolean vis[],int stones[][]){
-        int n=stones.length;
-        vis[ind]=true;
-        for(int i=0;i<n;i++){
-          if((vis[i]==false)&& (stones[ind][0]==stones[i][0]|| stones[ind][1]==stones[i][1])){
-            dfs(i,vis,stones);
-          }
+
+    public void dfs(int node, int arr[][], boolean vis[]) {
+        vis[node] = true;
+
+        for (int i = 0; i < arr.length; i++) {
+            if (!vis[i] &&
+                (arr[node][0] == arr[i][0] ||
+                 arr[node][1] == arr[i][1])) {
+
+                dfs(i, arr, vis);
+            }
         }
     }
 }
