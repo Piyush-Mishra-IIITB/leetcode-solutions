@@ -1,64 +1,61 @@
+
 class Solution {
-
-    class pair{
-        double p;
+    public class pair {
         int node;
+        double val;
 
-        public pair(double p,int node){
-            this.p=p;
-            this.node=node;
+        public pair(int node, double val) {
+            this.node = node;
+            this.val = val;
         }
     }
 
-    public double maxProbability(int n,int[][] edges,double[] succProb,int start_node,int end_node){
+    public double maxProbability(int n, int[][] arr, double[] suc,
+                                 int start, int end) {
 
-        List<List<double[]>> adj=new ArrayList<>();
+        double dist[] = new double[n];
+        Arrays.fill(dist, 0.0);
 
-        for(int i=0;i<n;i++){
+        List<List<pair>> adj = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
             adj.add(new ArrayList<>());
         }
 
-        for(int i=0;i<edges.length;i++){
+        for (int i = 0; i < arr.length; i++) {
+            int a[] = arr[i];
 
-            int u=edges[i][0];
-            int v=edges[i][1];
-
-            adj.get(u).add(new double[]{v,succProb[i]});
-            adj.get(v).add(new double[]{u,succProb[i]});
+            adj.get(a[0]).add(new pair(a[1], suc[i]));
+            adj.get(a[1]).add(new pair(a[0], suc[i]));
         }
 
-        PriorityQueue<pair> pq=
-            new PriorityQueue<>((a,b)->Double.compare(b.p,a.p));
+        PriorityQueue<pair> pq = new PriorityQueue<>(
+            (a, b) -> Double.compare(b.val, a.val)
+        );
 
-        double prob[]=new double[n];
+        pq.add(new pair(start, 1.0));
+        dist[start] = 1.0;
 
-        prob[start_node]=1.0;
+        while (!pq.isEmpty()) {
 
-        pq.add(new pair(1.0,start_node));
+            pair p = pq.poll();
 
-        while(!pq.isEmpty()){
+            int nd = p.node;
+            double vl = p.val;
 
-            pair cur=pq.poll();
+            if (nd == end) return vl;
 
-            double p=cur.p;
-            int node=cur.node;
+            if (vl < dist[nd]) continue;
 
-            if(node==end_node){
-                return p;
-            }
+            for (pair no : adj.get(nd)) {
 
-            for(double it[]:adj.get(node)){
+                int np = no.node;
+                double nl = no.val;
 
-                int v=(int)it[0];
-                double edgeProb=it[1];
+                if (dist[np] < nl * vl) {
 
-                double newProb=p*edgeProb;
-
-                if(newProb>prob[v]){
-
-                    prob[v]=newProb;
-
-                    pq.add(new pair(newProb,v));
+                    dist[np] = nl * vl;
+                    pq.add(new pair(np, dist[np]));
                 }
             }
         }
