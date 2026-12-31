@@ -1,36 +1,47 @@
 class Solution {
-    public int longestIncreasingPath(int[][] matrix) {
-        int n = matrix.length;
-        int m = matrix[0].length;
+    int n, m;
+    Integer dp[][];
 
-        int[][] dp = new int[n][m];
-        int ans = 0;
+    public int longestIncreasingPath(int[][] arr) {
+        n = arr.length;
+        m = arr[0].length;
 
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                ans = Math.max(ans, helper(i,j,matrix,dp,-1));
+        dp = new Integer[n][m];
+
+        int op = 0;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                op = Math.max(op, helper(i, j, arr));
             }
         }
 
-        return ans;
+        return op;
     }
 
-    public int helper(int i,int j,int[][] arr,int[][] dp,int past){
-        int n = arr.length;
-        int m = arr[0].length;
-
-        if(i<0 || i>=n || j<0 || j>=m || arr[i][j] <= past){
+    public int helper(int i, int j, int arr[][]) {
+        if (i < 0 || i >= n || j < 0 || j >= m) {
             return 0;
         }
-        if(dp[i][j] != 0){
+
+        if (dp[i][j] != null) {
             return dp[i][j];
         }
-        int a = helper(i+1,j,arr,dp,arr[i][j]);
-        int b = helper(i-1,j,arr,dp,arr[i][j]);
-        int c = helper(i,j+1,arr,dp,arr[i][j]);
-        int d = helper(i,j-1,arr,dp,arr[i][j]);
 
-        return dp[i][j] =
-            1 + Math.max(Math.max(a,b), Math.max(c,d));
+        int a = 0, b = 0, c = 0, d = 0;
+
+        if (i + 1 < n && arr[i + 1][j] > arr[i][j])
+            a = helper(i + 1, j, arr);
+
+        if (i - 1 >= 0 && arr[i - 1][j] > arr[i][j])
+            b = helper(i - 1, j, arr);
+
+        if (j + 1 < m && arr[i][j + 1] > arr[i][j])
+            c = helper(i, j + 1, arr);
+
+        if (j - 1 >= 0 && arr[i][j - 1] > arr[i][j])
+            d = helper(i, j - 1, arr);
+
+        return dp[i][j] = 1 + Math.max(a, Math.max(b, Math.max(c, d)));
     }
 }
