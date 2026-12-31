@@ -1,42 +1,36 @@
 class Solution {
-    public List<Integer> eventualSafeNodes(int[][] graph) {
-        int n=graph.length;
-        int vis[]=new int[n];
-        int pathvis[]=new int[n];
-        int safe[]=new int[n];
+    public List<Integer> eventualSafeNodes(int[][] arr) {
+        List<List<Integer>>adj=new ArrayList<>();
+        for(int i=0;i<arr.length;i++){
+            adj.add(new ArrayList<>());
+        }
+        int degree[]=new int[arr.length];
+        for(int i=0;i<arr.length;i++){
+            int curr=i;
+            int a[]=arr[i];
+            for(int j=0;j<a.length;j++){
+                adj.get(a[j]).add(curr);
+                degree[i]++;
+            }
+        }
+        Queue<Integer>qq=new LinkedList<>();
+        for(int i=0;i<arr.length;i++){
+            if(degree[i]==0){
+                qq.add(i);
+            }
+        }
         List<Integer>ll=new ArrayList<>();
-        for(int i=0;i<n;i++){
-            if(vis[i]==0){
-               isCycle(i,graph,vis,pathvis,safe);
-            }
+        while(!qq.isEmpty()){
+              int curr=qq.poll();
+              ll.add(curr);
+              for(Integer it:adj.get(curr)){
+                  degree[it]--;
+                  if(degree[it]==0){
+                    qq.add(it);
+                  }
+              }
         }
-        for(int i=0;i<n;i++){
-            if(safe[i]==1){
-                ll.add(i);
-            }
-        }
+        Collections.sort(ll);
         return ll;
-}
-public boolean isCycle(int i,int graph[][],int vis[],int pathvis[],int safe[]){
-    if(i>=vis.length){
-        return false;
     }
-    vis[i]=1;
-    pathvis[i]=1;
-    safe[i]=0;
-    for(int it:graph[i]){
-        if(vis[it]==0){
-            if(isCycle(it,graph,vis,pathvis,safe)){
-                return true;
-            }
-        }
-        else if(pathvis[it]==1){
-            return true;
-        }
-    }
-    safe[i]=1;
-    pathvis[i]=0;
-    return false;
-}
-
 }
