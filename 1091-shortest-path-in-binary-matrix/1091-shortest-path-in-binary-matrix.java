@@ -1,70 +1,65 @@
 
 class Solution {
-    public class pair{
-        int row;
-        int col;
+
+    public class pair {
+        int i;
+        int j;
         int dist;
-        public pair(int row,int col,int dist){
-            this.row=row;
-            this.col=col;
-            this.dist=dist;
+
+        public pair(int i, int j, int dist) {
+            this.i = i;
+            this.j = j;
+            this.dist = dist;
         }
     }
+
     public int shortestPathBinaryMatrix(int[][] grid) {
-     Queue<pair>qq=new LinkedList<>();
-     int n=grid.length;
-     int m=grid[0].length;
-     if(grid[0][0]==1|| grid[n-1][m-1]==1){
+
+        int n = grid.length;
+        int m = grid[0].length;
+
+        if (grid[0][0] == 1 || grid[n-1][m-1] == 1) {
+            return -1;
+        }
+
+        boolean vis[][] = new boolean[n][m];
+
+        Queue<pair> qq = new LinkedList<>();
+
+        qq.add(new pair(0, 0, 1));
+        vis[0][0] = true;
+
+        int dr[] = {-1, -1, -1, 0, 0, 1, 1, 1};
+        int dc[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+        while (!qq.isEmpty()) {
+
+            pair p = qq.poll();
+
+            int r = p.i;
+            int c = p.j;
+            int d = p.dist;
+
+            if (r == n-1 && c == m-1) {
+                return d;
+            }
+
+            for (int k = 0; k < 8; k++) {
+
+                int nr = r + dr[k];
+                int nc = c + dc[k];
+
+                if (nr >= 0 && nc >= 0 &&
+                    nr < n && nc < m &&
+                    grid[nr][nc] == 0 && !vis[nr][nc]) {
+
+                    vis[nr][nc] = true;
+
+                    qq.add(new pair(nr, nc, d + 1));
+                }
+            }
+        }
+
         return -1;
-     }
-     qq.add(new pair(0,0,1));
-     int dis[][]=new int[n][m];
-     for(int i=0;i<n;i++){
-        for(int j=0;j<m;j++){
-            dis[i][j]=Integer.MAX_VALUE;
-        }
-     }
-    dis[0][0]=1;
-     while(!qq.isEmpty()){
-        pair p=qq.poll();
-        int row=p.row;
-        int col=p.col;
-        int dist=p.dist;
-        if(dis[row][col]<dist){
-            continue;
-        }
-        if(row+1<n && grid[row+1][col]==0 && dis[row+1][col]>dist+1){
-            dis[row+1][col]=dist+1;
-            qq.add(new pair(row+1,col,dist+1));
-        }
-        if(row-1>=0 && grid[row-1][col]==0 && dis[row-1][col]>dist+1){
-            dis[row-1][col]=dist+1;
-            qq.add(new pair(row-1,col,dist+1));
-        }
-        if(col-1>=0 && grid[row][col-1]==0 && dis[row][col-1]>dist+1){
-            dis[row][col-1]=dist+1;
-            qq.add(new pair(row,col-1,dist+1));
-        }
-        if(col+1<m && grid[row][col+1]==0 && dis[row][col+1]>dist+1){
-            dis[row][col+1]=dist+1;
-            qq.add(new pair(row,col+1,dist+1));
-        }
-        if(row+1<n && col+1<m && grid[row+1][col+1]==0 && dis[row+1][col+1]>dist+1){
-            dis[row+1][col+1]=dist+1;
-            qq.add(new pair(row+1,col+1,dist+1));
-        }
-        if(row+1<n&& col-1>=0 && grid[row+1][col-1]==0 && dis[row+1][col-1]>dist+1){
-            dis[row+1][col-1]=dist+1;
-            qq.add(new pair(row+1,col-1,dist+1));
-        }
-        if(row-1>=0 && col+1<m && grid[row-1][col+1]==0 && dis[row-1][col+1]>dist+1){
-            dis[row-1][col+1]=dist+1;
-            qq.add(new pair(row-1,col+1,dist+1));
-        }if(row-1>=0 && col-1>=0 && grid[row-1][col-1]==0 && dis[row-1][col-1]>dist+1){
-            dis[row-1][col-1]=dist+1;
-            qq.add(new pair(row-1,col-1,dist+1));
-        }
-     }
-     return dis[n-1][m-1]==Integer.MAX_VALUE ? -1: dis[n-1][m-1];
     }
 }
