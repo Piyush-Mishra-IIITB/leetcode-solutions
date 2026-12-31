@@ -2851,4 +2851,9 @@
 | ------- |
 | [0743-network-delay-time](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/0743-network-delay-time) |
 | [1514-path-with-maximum-probability](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/1514-path-with-maximum-probability) |
+| [2045-second-minimum-time-to-reach-destination](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2045-second-minimum-time-to-reach-destination) |
+## K Shortest Path
+|  |
+| ------- |
+| [2045-second-minimum-time-to-reach-destination](https://github.com/Piyush-Mishra-IIITB/leetcode-solutions/tree/master/2045-second-minimum-time-to-reach-destination) |
 <!---LeetCode Topics End-->
