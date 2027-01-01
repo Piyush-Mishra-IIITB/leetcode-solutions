@@ -1,28 +1,20 @@
 class Solution {
-  int dp[];
+    Integer dp[];
     public int climbStairs(int n) {
-        dp=new int[n+1];
-        for(int i=0;i<n+1;i++){
-            dp[i]=-1;
-        }
-        helper(n,0);
-        return dp[0];
+        dp=new Integer[n+1];
+        return helper(n,0);
     }
-    public int helper(int n,int i){
-        
-        if(i==n){
+    public int helper(int n,int curr){
+        if(n==curr){
             return 1;
         }
-        if(i>n){
+        if(curr>n){
             return 0;
         }
-        if((dp[i])!=-1){
-            return dp[i];
+        if(dp[curr]!=null){
+            return dp[curr];
         }
-
-       int a= helper(n,i+1);
-       int b=helper(n,i+2);
-       return dp[i]=a+b;
-
+        int total=helper(n,curr+1) + helper(n,curr+2);
+        return dp[curr]=total;
     }
 }
